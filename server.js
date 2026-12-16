@@ -11,6 +11,7 @@ const CFG = {
   preco: '9,90',
   subscribeUrl: process.env.SUBSCRIBE_URL || '',   // link do checkout/plano da assinatura no Pagar.me (Clube Eu Vivo Disso)
   buyUrl1: process.env.BUY_URL_V1 || '', buyUrl2: process.env.BUY_URL_V2 || '',
+  subDia: +process.env.SUB_DIA || 3, subPeriodo: +process.env.SUB_PERIODO || 31,   // limite justo do assinante: reflexões novas por dia e por período de assinatura
   amostra: 15, siteUrl: process.env.SITE_URL || ''
 };
 const ADMIN_KEY = process.env.ADMIN_KEY || '', WEBHOOK_SECRET = process.env.WEBHOOK_SECRET || '';
@@ -22,8 +23,13 @@ const q = {
   ins: db.prepare('INSERT INTO users(token,nome,email,whatsapp,criado) VALUES(?,?,?,?,?)'),
   upd: db.prepare('UPDATE users SET nome=?, whatsapp=? WHERE id=?'),
   baixas: db.prepare('SELECT dia FROM baixas WHERE user_id=? ORDER BY ts'), baixa: db.prepare('INSERT OR IGNORE INTO baixas(user_id,dia,ts) VALUES(?,?,?)'),
-  assin: db.prepare('UPDATE users SET assinante_ate=? WHERE email=?')
+  assin: db.prepare('UPDATE users SET assinante_ate=? WHERE email=?'),
+  cont: db.prepare('SELECT COUNT(*) c FROM baixas WHERE user_id=? AND ts>=?')
 };
+function cotaSub(u) {
+  const ini = new Date(new Date(u.assinante_ate).getTime() - 33 * 864e5).toISOString(), dia = new Date(Date.now() - 864e5).toISOString();
+  return { hoje: Math.max(0, CFG.subDia - q.cont.get(u.id, dia).c), periodo: Math.max(0, CFG.subPeriodo - q.cont.get(u.id, ini).c) };
+}
 const isSub = u => !!(u && u.assinante_ate && new Date(u.assinante_ate) > new Date());
 function auth(req) { const t = req.cookies.sid; return t ? q.byToken.get(t) : null; }
 function setCookie(res, token) { res.cookie('sid', token, { httpOnly: true, sameSite: 'lax', secure: !!process.env.COOKIE_SECURE, maxAge: 1000 * 60 * 60 * 24 * 365 }); }
@@ -33,7 +39,7 @@ app.get('/api/config', (_, res) => res.json({ gratis: CFG.gratis, preco: CFG.pre
 app.get('/api/me', (req, res) => {
   const u = auth(req); if (!u) return res.json({ logado: false });
   const b = q.baixas.all(u.id).map(r => r.dia); const sub = isSub(u);
-  res.json({ logado: true, nome: u.nome, assinante: sub, assinanteAte: u.assinante_ate, baixados: b, restantes: sub ? null : Math.max(0, CFG.gratis - b.length) });
+  res.json({ logado: true, nome: u.nome, assinante: sub, assinanteAte: u.assinante_ate, baixados: b, restantes: sub ? null : Math.max(0, CFG.gratis - b.length), cota: sub ? cotaSub(u) : null });
 });
 app.post('/api/cadastro', (req, res) => {
   const nome = String(req.body.nome || '').trim().slice(0, 80), email = String(req.body.email || '').trim().toLowerCase().slice(0, 120), whatsapp = String(req.body.whatsapp || '').replace(/\D/g, '').slice(0, 15);
@@ -75,6 +81,7 @@ app.get('/api/baixar/:dia/:fmt', (req, res) => {
   if (!fs.existsSync(f)) return res.sendStatus(404);
   const ja = q.baixas.all(u.id).map(r => r.dia);
   if (!isSub(u) && !ja.includes(dia) && ja.length >= CFG.gratis) return res.status(402).json({ erro: 'limite' });
+  if (isSub(u) && !ja.includes(dia)) { const c = cotaSub(u); if (c.hoje <= 0) return res.status(429).json({ erro: 'dia' }); if (c.periodo <= 0) return res.status(429).json({ erro: 'periodo' }); }
   q.baixa.run(u.id, dia, new Date().toISOString());
   res.download(f, `A-SENHA-dia-${dia}-${fmt}.png`);
 });

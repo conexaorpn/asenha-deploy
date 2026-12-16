@@ -10,7 +10,7 @@ async function carregarMe() {
   $('#conta').innerHTML = ME.logado ? `Olá, ${ME.nome.split(' ')[0]}${ME.assinante ? ' ★' : ''} · <a id="sair">sair</a>` : '';
   const s = $('#sair'); if (s) s.onclick = async () => { await api('/api/sair', { method: 'POST' }); location.href = '/'; };
   const sd = $('#saldo');
-  if (sd) sd.textContent = !ME.logado ? 'Cadastre-se para baixar as 3 primeiras reflexões de graça.' : ME.assinante ? 'Assinatura ativa: downloads ilimitados.' : `Você ainda tem ${ME.restantes} download(s) grátis (feed + Story do mesmo dia contam como 1).`;
+  if (sd) sd.textContent = !ME.logado ? 'Cadastre-se para baixar as 3 primeiras reflexões de graça.' : ME.assinante ? `Assinatura ativa: você pode baixar até 3 reflexões novas por dia (restam ${ME.cota ? ME.cota.hoje : 3} hoje e ${ME.cota ? ME.cota.periodo : 31} neste mês). Já baixadas, baixa de novo à vontade.` : `Você ainda tem ${ME.restantes} download(s) grátis (feed + Story do mesmo dia contam como 1).`;
   if (typeof renderGrade === 'function' && $('#grade').children.length) marcarBaixados();
 }
 function abrirModal(depois) { pendente = depois || null; $('#modal').hidden = false; $('#erro').textContent = ''; setTimeout(() => $('#formcad [name=nome]').focus(), 50); }
@@ -107,9 +107,10 @@ async function baixar(d, f) {
   if (!ME.logado) return abrirModal(() => baixar(d, f));
   const r = await fetch(`/api/baixar/${d}/${f}`);
   if (r.status === 402) { toast('Seus 3 downloads grátis acabaram. Assine para baixar todas.'); return ir('assinar'); }
+  if (r.status === 429) { const j = await r.json().catch(() => ({})); return toast(j.erro === 'periodo' ? 'Você atingiu o limite de reflexões novas desta assinatura. Ele renova com o próximo mês.' : 'Limite de hoje atingido: você pode baixar até 3 reflexões novas por dia. Volte amanhã!'); }
   if (!r.ok) return toast('Não foi possível baixar agora.');
   const blob = await r.blob(), a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `A-SENHA-dia-${d}-${f}.png`; document.body.appendChild(a); a.click(); a.remove();
-  await carregarMe(); toast(ME.assinante ? 'Download feito!' : `Download feito! Restam ${ME.restantes} grátis.`);
+  await carregarMe(); toast(ME.assinante ? `Download feito! Restam ${ME.cota ? ME.cota.hoje : 0} novas hoje.` : `Download feito! Restam ${ME.restantes} grátis.`);
 }
 function diaHoje() { const hoje = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5); return ((hoje - 1) % 365) + 1; }
 function iniciarReflexoes() {

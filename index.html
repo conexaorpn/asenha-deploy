@@ -45,6 +45,7 @@
     <div class="tabs"><button data-vol="1" class="on">Volume 1 · Mateus a João</button><button data-vol="2">Volume 2 · Atos a Judas</button></div>
     <select id="irlivro" aria-label="Ir para o livro"></select>
     <label class="irdia">Dia <input id="irdia" type="number" min="1" max="365" placeholder="nº"> <button id="irdiabtn" class="btn small">Ir</button></label>
+    <button id="letra-menos" class="btn small" title="Diminuir a letra">A−</button><button id="letra-mais" class="btn small" title="Aumentar a letra">A+</button>
     <button id="compartilhar" class="btn small">Compartilhar</button>
   </div>
   <div id="stage"><div id="book"></div></div>
@@ -100,7 +101,7 @@
 </div>
 <div id="toast"></div>
 <audio id="bgm" src="/musica.mp3" loop preload="none"></audio>
-<button id="musica" title="Música de fundo" aria-label="Música de fundo">♪</button>
+<button id="musica" title="Música de fundo" aria-label="Música de fundo">♪ Música</button>
 <script src="vendor/page-flip.browser.js"></script>
 <script src="app.js"></script>
 </body></html>

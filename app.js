@@ -1,4 +1,5 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+let ZOOM = 1; try { ZOOM = +localStorage.getItem('senha_zoom') || 1; } catch (e) {}
 let ME = { logado: false }, CFG = {}, LIVRO = null, vol = 1, pf = null, pendente = null;
 const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 3500); };
 const pad = (n, l = 3) => String(n).padStart(l, '0');
@@ -47,6 +48,7 @@ function montarLivro(v, paginaInicial) {
   let pw = Math.round(h0 * 2 / 3), ph = h0;
   if (availW >= 720) { if (2 * pw > availW) pw = Math.floor(availW / 2) - 2; ph = Math.round(pw * 1.5); }   // livro aberto (2 páginas) sempre cabe na moldura
   else { pw = Math.min(pw, availW); ph = Math.round(pw * 1.5); }                                          // celular: 1 página
+  pw = Math.round(pw * ZOOM); ph = Math.round(ph * ZOOM);
   pf = new St.PageFlip(book, { width: pw, height: ph, size: 'fixed', showCover: true, maxShadowOpacity: .45, mobileScrollSupport: false, usePortrait: true, flippingTime: 700, drawShadow: true, startZIndex: 0 });
   pf.loadFromHTML(pages);
   const carregar = () => { const c = pf.getCurrentPageIndex(); for (let i = Math.max(0, c - 3); i < Math.min(total, c + 8); i++) { const im = pages[i].firstChild; if (!im.src && (ME.logado || i + 1 <= CFG.amostra)) im.src = `/pages/v${v}/${pad(i + 1, 4)}.webp`; } };
@@ -146,10 +148,19 @@ function comprar() {
   const a = document.getElementById('bgm'), btn = document.getElementById('musica'); if (!a || !btn) return;
   a.volume = 0.12; let quer = true;
   try { if (localStorage.getItem('senha_musica') === 'off') quer = false; } catch (e) {}
-  const atualiza = () => btn.classList.toggle('off', !quer || a.paused);
+  const atualiza = () => { const lig = quer && !a.paused; btn.classList.toggle('off', !lig); btn.textContent = lig ? '♪ Música: ligada' : '♪ Música: desligada'; };
   const tocar = () => { a.play().then(atualiza).catch(atualiza); };
   btn.onclick = () => { if (!a.paused) { a.pause(); quer = false; } else { quer = true; tocar(); } try { localStorage.setItem('senha_musica', quer ? 'on' : 'off'); } catch (e) {} atualiza(); };
   const primeiro = () => { document.removeEventListener('pointerdown', primeiro); document.removeEventListener('keydown', primeiro); if (quer && a.paused) tocar(); };
   document.addEventListener('pointerdown', primeiro); document.addEventListener('keydown', primeiro);
   if (quer) tocar(); atualiza();
 })();
+
+// ---------- Tamanho da letra (zoom do livro) ----------
+function mudaZoom(d) {
+  const z = Math.min(1.8, Math.max(0.7, Math.round((ZOOM + d) * 10) / 10)); if (z === ZOOM) return;
+  ZOOM = z; try { localStorage.setItem('senha_zoom', String(z)); } catch (e) {}
+  const p = pf ? pf.getCurrentPageIndex() + 1 : 1; montarLivro(vol, p);
+}
+$('#letra-menos').onclick = () => mudaZoom(-0.1);
+$('#letra-mais').onclick = () => mudaZoom(0.1);

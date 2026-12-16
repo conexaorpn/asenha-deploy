@@ -30,7 +30,7 @@ main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:24px 16px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{font:inherit;font-size:15px;padding:7px 12px;border:1.5px solid var(--line);background:transparent;cursor:pointer;border-radius:3px}.tabs button.on{background:var(--brown);color:#f7ecd0;border-color:var(--brown)}
 select,.irdia input,#formcad input[type=text],#formcad input[type=email],#formcad input:not([type=checkbox]){font:inherit;font-size:16px;padding:7px 9px;border:1.5px solid var(--line);background:#fbf5e3;border-radius:3px}
 .irdia input{width:72px}
-#stage{display:flex;justify-content:center;min-height:300px}
+#stage{display:flex;justify-content:safe center;min-height:300px;overflow:auto;padding-bottom:14px}
 #book{margin:0 auto;box-shadow:0 12px 40px rgba(60,30,10,.35)}
 .page{background:#f6eed6;overflow:hidden}.page img{width:100%;height:100%;display:block;object-fit:fill;-webkit-user-drag:none;user-select:none}
 .page.hard{background:#d8c28a}
@@ -59,3 +59,6 @@ footer{padding:20px 16px;border-top:2px solid var(--line);font-size:13px;text-al
 
 #musica{position:fixed;right:16px;bottom:16px;z-index:50;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fbf5e3;color:var(--brown);font-size:22px;cursor:pointer;box-shadow:0 3px 10px rgba(60,30,10,.3)}
 #musica.off{opacity:.55;text-decoration:line-through}
+
+#musica{width:auto;height:40px;border-radius:20px;padding:0 16px;font-size:15px;font-family:inherit;text-decoration:none!important}
+#musica.off{opacity:.8;background:#e8dcc0}

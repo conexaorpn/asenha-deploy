@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A SENHA · Leia o Novo Testamento inteiro, todos os dias</title>
+<meta name="description" content="A SENHA: um devocional de 365 dias pelo Novo Testamento, com uma reflexão por dia. Leia grátis, como um livro de verdade.">
+<meta property="og:title" content="A SENHA · Leia o Novo Testamento inteiro, todos os dias">
+<meta property="og:description" content="365 dias, uma reflexão por dia. Leia grátis, virando as páginas.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><span>A SENHA</span><small>Alberto Silva</small></a>
+  <nav>
+    <button data-go="ler">Ler o livro</button>
+    <button data-go="reflexoes">Reflexões do dia</button>
+    <button data-go="assinar">Assinar</button>
+    <button data-go="comprar">Comprar</button>
+    <span id="conta"></span>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="view active">
+  <div class="hero">
+    <p class="kicker">Eu sou a porta; se alguém entrar por mim, salvar-se-á · João 10:9</p>
+    <h1>A SENHA</h1>
+    <p class="lead">Leia o Novo Testamento inteiro, todos os dias.<br>Uma leitura, uma reflexão e uma oração por dia, ao longo de 365 dias.</p>
+    <div class="cta"><button class="btn primary" data-go="ler">Ler grátis</button><button class="btn" data-go="reflexoes">Ver as reflexões</button></div>
+    <p class="mini">Não parar. Repita. Vamos anos.</p>
+  </div>
+  <div class="cards">
+    <article><h3>Leia grátis</h3><p>O livro inteiro, virando as páginas como num livro de verdade. Basta se cadastrar.</p></article>
+    <article><h3>Uma reflexão por dia</h3><p>Baixe a arte pronta para postar no feed e nos Stories. As 3 primeiras são grátis.</p></article>
+    <article><h3>Tudo por R$ <span class="preco">9,90</span>/mês</h3><p>Assine e baixe todas as 365 reflexões, quando quiser.</p></article>
+    <article><h3>Em papel, na sua mão</h3><p>O livro impresso em dois volumes para ler, dar de presente e guardar.</p></article>
+  </div>
+</section>
+
+<section id="ler" class="view">
+  <div class="readerbar">
+    <div class="tabs"><button data-vol="1" class="on">Volume 1 · Mateus a João</button><button data-vol="2">Volume 2 · Atos a Judas</button></div>
+    <select id="irlivro" aria-label="Ir para o livro"></select>
+    <label class="irdia">Dia <input id="irdia" type="number" min="1" max="365" placeholder="nº"> <button id="irdiabtn" class="btn small">Ir</button></label>
+    <button id="compartilhar" class="btn small">Compartilhar</button>
+  </div>
+  <div id="stage"><div id="book"></div></div>
+  <div class="nav2"><button id="prev" class="btn">‹ Anterior</button><span id="pg"></span><button id="next" class="btn">Próxima ›</button></div>
+  <p class="mini center">Toque ou arraste a borda da página para virar. Texto bíblico: Bíblia Livre (BLIVRE), Textus Receptus, CC BY 3.0 BR.</p>
+</section>
+
+<section id="reflexoes" class="view">
+  <div class="rhead">
+    <h2>Reflexões do dia</h2>
+    <p id="saldo" class="mini"></p>
+  </div>
+  <div id="hoje"></div>
+  <div class="filtros"><select id="filtrolivro"></select></div>
+  <div id="grade"></div>
+</section>
+
+<section id="assinar" class="view">
+  <div class="box">
+    <h2>Todas as reflexões por R$ <span class="preco">9,90</span>/mês</h2>
+    <ul class="lista"><li>Baixe as 365 artes de reflexão, no feed (1080x1350) e no Story (1080x1920)</li><li>Poste todo dia sem refazer nada</li><li>Cancele quando quiser</li></ul>
+    <button id="btn-assinar" class="btn primary">Assinar agora</button>
+    <p id="msg-assinar" class="mini"></p>
+  </div>
+</section>
+
+<section id="comprar" class="view">
+  <div class="box">
+    <h2>O livro em papel</h2>
+    <p>A SENHA em dois volumes, com a leitura completa do Novo Testamento, as reflexões e as orações.</p>
+    <div class="vols">
+      <div><h3>Volume 1</h3><p>Mateus, Marcos, Lucas e João<br>Dias 1 a 183</p><a id="buy1" class="btn primary" target="_blank" rel="noopener">Comprar</a></div>
+      <div><h3>Volume 2</h3><p>Atos, as cartas e Judas<br>Dias 184 a 365</p><a id="buy2" class="btn primary" target="_blank" rel="noopener">Comprar</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><p>© 2026 Alberto Silva. Todos os direitos reservados. Texto bíblico: Bíblia Livre (BLIVRE), Textus Receptus, © Diego Santos, Mario Sérgio e Marco Teles, licença <a href="https://creativecommons.org/licenses/by/3.0/br/" target="_blank" rel="noopener">CC BY 3.0 BR</a>.</p></footer>
+
+<div id="modal" class="modal" hidden>
+  <form id="formcad" class="modalbox">
+    <button type="button" class="x" data-close>×</button>
+    <h3>Cadastre-se para continuar lendo</h3>
+    <p class="mini">É grátis. Você recebe o acesso ao livro inteiro e às 3 primeiras reflexões.</p>
+    <input name="nome" placeholder="Seu nome" required maxlength="80" autocomplete="name">
+    <input name="email" type="email" placeholder="Seu e-mail" required autocomplete="email">
+    <input name="whatsapp" inputmode="tel" placeholder="WhatsApp com DDD (opcional)" autocomplete="tel">
+    <label class="aceite"><input type="checkbox" name="aceite"> Aceito receber o acesso e novidades de A SENHA por e-mail/WhatsApp.</label>
+    <p id="erro" class="erro"></p>
+    <button class="btn primary" type="submit">Continuar</button>
+  </form>
+</div>
+<div id="toast"></div>
+<audio id="bgm" src="/musica.mp3" loop preload="none"></audio>
+<button id="musica" title="Música de fundo" aria-label="Música de fundo">♪</button>
+<script src="vendor/page-flip.browser.js"></script>
+<script src="app.js"></script>
+</body></html>

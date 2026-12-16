@@ -16,7 +16,7 @@
   <a class="brand" href="/"><span>A SENHA</span><small>Alberto Silva</small></a>
   <nav>
     <button data-go="ler">Ler o livro</button>
-    <button data-go="reflexoes">Reflexões do dia</button>
+    <button data-go="reflexoes" class="nav-destaque">⬇ Reflexões do dia</button>
     <button data-go="assinar">Assinar</button>
     <button data-go="comprar">Comprar</button>
     <span id="conta"></span>
@@ -31,6 +31,16 @@
     <p class="lead">Leia o Novo Testamento inteiro, todos os dias.<br>Uma leitura, uma reflexão e uma oração por dia, ao longo de 365 dias.</p>
     <div class="cta"><button class="btn primary" data-go="ler">Ler grátis</button><button class="btn" data-go="reflexoes">Ver as reflexões</button></div>
     <p class="mini">Não parar. Repita. Vamos anos.</p>
+  </div>
+  <div class="faixa">
+    <div class="faixa-txt">
+      <p class="faixa-k">REFLEXÃO DO DIA · PARA BAIXAR E COMPARTILHAR</p>
+      <h2>“Ide e pregai o evangelho, anuncie a todos a minha volta.”</h2>
+      <p>Todo dia uma arte pronta, no tamanho do <b>post</b> e do <b>Story</b>. <b>Baixe e compartilhe nas suas redes sociais</b> e leve a Palavra a quem você ama.</p>
+      <p class="faixa-pl"><b>3 reflexões grátis</b> para você começar. Depois, <b>assine por R$ 9,90/mês</b> e baixe todas as 365, sem limite.</p>
+      <div class="cta"><button class="btn primary" data-go="reflexoes">Baixar a reflexão de hoje</button><button class="btn" data-go="assinar">Assinar por R$ 9,90/mês</button></div>
+    </div>
+    <div id="hoje-home"></div>
   </div>
   <div class="cards">
     <article><h3>Leia grátis</h3><p>O livro inteiro, virando as páginas como num livro de verdade. Basta se cadastrar.</p></article>
@@ -49,6 +59,7 @@
     <button id="compartilhar" class="btn small">Compartilhar</button>
   </div>
   <div id="stage"><div id="book"></div></div>
+  <p class="tira-reflexao">⬇ Todo dia uma reflexão pronta para <b>baixar e compartilhar</b> nas suas redes. <a data-go="reflexoes">Ver as reflexões do dia</a></p>
   <div class="nav2"><button id="prev" class="btn">‹ Anterior</button><span id="pg"></span><button id="next" class="btn">Próxima ›</button></div>
   <p class="mini center">Toque ou arraste a borda da página para virar. Texto bíblico: Bíblia Livre (BLIVRE), Textus Receptus, CC BY 3.0 BR.</p>
 </section>
@@ -56,6 +67,7 @@
 <section id="reflexoes" class="view">
   <div class="rhead">
     <h2>Reflexões do dia</h2>
+    <p class="chamada">“Ide e pregai o evangelho, anuncie a todos a minha volta.” <b>Baixe e compartilhe nas suas redes sociais.</b></p>
     <p id="saldo" class="mini"></p>
   </div>
   <div id="hoje"></div>

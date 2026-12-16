@@ -105,5 +105,7 @@ app.get('/admin/cadastros.csv', admin, (req, res) => {
   res.type('text/csv').send('nome,email,whatsapp,criado,assinante_ate\n' + rows.map(r => [r.nome, r.email, r.whatsapp, r.criado, r.assinante_ate || ''].map(x => '"' + String(x).replace(/"/g, '""') + '"').join(',')).join('\n'));
 });
 app.get('/admin/liberar', admin, (req, res) => { q.assin.run(new Date(Date.now() + 33 * 864e5).toISOString(), String(req.query.email || '').toLowerCase()); res.json({ ok: true }); });
+app.use('/vendor', express.static(path.join(__dirname, 'public', 'vendor'), { maxAge: '30d' }));
+app.use('/musica.mp3', express.static(path.join(__dirname, 'public', 'musica.mp3'), { maxAge: '7d' }));
 app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
 app.listen(PORT, () => console.log('A SENHA no ar na porta ' + PORT));

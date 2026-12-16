@@ -32,6 +32,7 @@ function ir(v) {
 }
 $$('[data-go]').forEach(b => b.onclick = () => ir(b.dataset.go));
 
+
 // ---------- Livro ----------
 function montarLivro(v, paginaInicial) {
   vol = v; const total = LIVRO.paginas[v];
@@ -51,7 +52,7 @@ function montarLivro(v, paginaInicial) {
   pw = Math.round(pw * ZOOM); ph = Math.round(ph * ZOOM);
   pf = new St.PageFlip(book, { width: pw, height: ph, size: 'fixed', showCover: true, maxShadowOpacity: .45, mobileScrollSupport: false, usePortrait: true, flippingTime: 700, drawShadow: true, startZIndex: 0 });
   pf.loadFromHTML(pages);
-  const carregar = () => { const c = pf.getCurrentPageIndex(); for (let i = Math.max(0, c - 3); i < Math.min(total, c + 8); i++) { const im = pages[i].firstChild; if (!im.src && (ME.logado || i + 1 <= CFG.amostra)) im.src = `/pages/v${v}/${pad(i + 1, 4)}.webp`; } };
+  const carregar = () => { const c = pf.getCurrentPageIndex(); for (let i = Math.max(0, c - 3); i < Math.min(total, c + 14); i++) { const im = pages[i].firstChild; if (!im.src && (ME.logado || i + 1 <= CFG.amostra)) im.src = `/pages/v${v}/${pad(i + 1, 4)}.webp`; } };
   pf.on('flip', e => {
     const p = e.data + 1, vis = pf.getOrientation() === 'landscape' && p > 1 ? p + 1 : p;
     if (!ME.logado && vis > CFG.amostra) { pf.turnToPage(Math.max(0, CFG.amostra - 2)); abrirModal(() => { pf.turnToPage(p - 1); }); return; }
@@ -110,9 +111,10 @@ async function baixar(d, f) {
   const blob = await r.blob(), a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `A-SENHA-dia-${d}-${f}.png`; document.body.appendChild(a); a.click(); a.remove();
   await carregarMe(); toast(ME.assinante ? 'Download feito!' : `Download feito! Restam ${ME.restantes} grátis.`);
 }
+function diaHoje() { const hoje = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5); return ((hoje - 1) % 365) + 1; }
 function iniciarReflexoes() {
   if (gradeFeita || !LIVRO) return; gradeFeita = true;
-  const hoje = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5), dia = ((hoje - 1) % 365) + 1;
+  const dia = diaHoje();
   $('#hoje').appendChild(cardDia(dia, true));
   const sel = $('#filtrolivro'); sel.innerHTML = '<option value="">Todos os livros</option>' + LIVRO.books.map(b => `<option>${b.livro}</option>`).join('');
   sel.onchange = renderGrade; renderGrade(); marcarBaixados();
@@ -137,7 +139,7 @@ function comprar() {
   [CFG, LIVRO] = await Promise.all([api('/api/config'), fetch('livro.json').then(r => r.json())]);
   $$('.preco').forEach(e => e.textContent = CFG.preco);
   $('#irlivro').innerHTML = '<option>Ir para o livro…</option>' + LIVRO.books.map(b => `<option>${b.livro}</option>`).join('');
-  await carregarMe(); comprar();
+  await carregarMe(); comprar(); try { const ch = cardDia(diaHoje(), true); ch.querySelector('img').src = `/thumbs/${pad(diaHoje())}.jpg`; $('#hoje-home').appendChild(ch); marcarBaixados(); } catch (e) {}
   const p = new URLSearchParams(location.search), h = location.hash.replace('#', '');
   if (p.get('dia')) { ir('ler'); setTimeout(() => irParaDia(p.get('dia')), 400); }
   else if (['ler', 'reflexoes', 'assinar', 'comprar'].includes(h)) ir(h);
@@ -153,7 +155,7 @@ function comprar() {
   btn.onclick = () => { if (!a.paused) { a.pause(); quer = false; } else { quer = true; tocar(); } try { localStorage.setItem('senha_musica', quer ? 'on' : 'off'); } catch (e) {} atualiza(); };
   const primeiro = () => { document.removeEventListener('pointerdown', primeiro); document.removeEventListener('keydown', primeiro); if (quer && a.paused) tocar(); };
   document.addEventListener('pointerdown', primeiro); document.addEventListener('keydown', primeiro);
-  if (quer) tocar(); atualiza();
+  if (quer) setTimeout(tocar, 6000); atualiza();
 })();
 
 // ---------- Tamanho da letra (zoom do livro) ----------

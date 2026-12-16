@@ -62,3 +62,19 @@ footer{padding:20px 16px;border-top:2px solid var(--line);font-size:13px;text-al
 
 #musica{width:auto;height:40px;border-radius:20px;padding:0 16px;font-size:15px;font-family:inherit;text-decoration:none!important}
 #musica.off{opacity:.8;background:#e8dcc0}
+
+nav button.nav-destaque{background:var(--brown);color:#f7ecd0;border-radius:18px;padding:7px 16px;font-weight:700;border:0}
+nav button.nav-destaque:hover,nav button.nav-destaque.on{background:#7a2c18;color:#fff}
+.faixa{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:center;margin:0 0 26px;padding:26px 28px;border:3px double var(--gold);background:linear-gradient(135deg,#fff6dc,#f3e3b8);border-radius:6px;box-shadow:0 6px 22px rgba(120,70,20,.22)}
+.faixa-k{margin:0 0 6px;font-size:13px;letter-spacing:.16em;color:var(--brown);font-weight:700}
+.faixa h2{margin:0 0 10px;font-size:clamp(24px,3.4vw,38px);line-height:1.15;color:var(--brown)}
+.faixa p{margin:0 0 10px}
+.faixa-pl{background:rgba(255,255,255,.55);border-left:4px solid var(--gold);padding:8px 12px}
+.faixa .cta{margin-top:12px;justify-content:flex-start}
+#hoje-home .destaque{display:block;border:0;background:none;padding:0;text-align:center}
+#hoje-home .destaque img{width:100%;max-width:360px;border-radius:4px;box-shadow:0 8px 24px rgba(60,30,10,.35)}
+#hoje-home .destaque .acoes{justify-content:center;margin-top:10px}
+.chamada{font-size:20px;margin:4px 0 10px;color:var(--brown)}
+.tira-reflexao{text-align:center;margin:12px 0 0;padding:10px 14px;background:var(--brown);color:#f7ecd0;border-radius:4px}
+.tira-reflexao a{color:#ffe08a;cursor:pointer;text-decoration:underline;margin-left:6px}
+@media(max-width:800px){.faixa{grid-template-columns:1fr;padding:18px}}

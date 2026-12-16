@@ -49,10 +49,10 @@ function montarLivro(v, paginaInicial) {
   else { pw = Math.min(pw, availW); ph = Math.round(pw * 1.5); }                                          // celular: 1 página
   pf = new St.PageFlip(book, { width: pw, height: ph, size: 'fixed', showCover: true, maxShadowOpacity: .45, mobileScrollSupport: false, usePortrait: true, flippingTime: 700, drawShadow: true, startZIndex: 0 });
   pf.loadFromHTML(pages);
-  const carregar = () => { const c = pf.getCurrentPageIndex(); for (let i = Math.max(0, c - 3); i < Math.min(total, c + 8); i++) { const im = pages[i].firstChild; if (!im.src) im.src = `/pages/v${v}/${pad(i + 1, 4)}.webp`; } };
+  const carregar = () => { const c = pf.getCurrentPageIndex(); for (let i = Math.max(0, c - 3); i < Math.min(total, c + 8); i++) { const im = pages[i].firstChild; if (!im.src && (ME.logado || i + 1 <= CFG.amostra)) im.src = `/pages/v${v}/${pad(i + 1, 4)}.webp`; } };
   pf.on('flip', e => {
-    const p = e.data + 1;
-    if (!ME.logado && p > CFG.amostra) { pf.turnToPage(Math.max(0, CFG.amostra - 2)); abrirModal(() => { pf.turnToPage(p - 1); }); return; }
+    const p = e.data + 1, vis = pf.getOrientation() === 'landscape' && p > 1 ? p + 1 : p;
+    if (!ME.logado && vis > CFG.amostra) { pf.turnToPage(Math.max(0, CFG.amostra - 2)); abrirModal(() => { pf.turnToPage(p - 1); }); return; }
     $('#pg').textContent = `Página ${p} de ${total}`; carregar(); guardar();
   });
   pf.on('init', carregar);

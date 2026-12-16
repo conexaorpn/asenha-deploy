@@ -11,7 +11,7 @@ const CFG = {
   preco: '9,90',
   subscribeUrl: process.env.SUBSCRIBE_URL || '',   // link do checkout/plano da assinatura no Pagar.me (Clube Eu Vivo Disso)
   buyUrl1: process.env.BUY_URL_V1 || '', buyUrl2: process.env.BUY_URL_V2 || '',
-  amostra: 14, siteUrl: process.env.SITE_URL || ''
+  amostra: 15, siteUrl: process.env.SITE_URL || ''
 };
 const ADMIN_KEY = process.env.ADMIN_KEY || '', WEBHOOK_SECRET = process.env.WEBHOOK_SECRET || '';
 const app = express();

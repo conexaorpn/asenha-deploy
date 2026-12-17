@@ -84,8 +84,8 @@ function montarLivro(v, paginaInicial) {
   pf = new St.PageFlip(book, { width: pw, height: ph, size: 'fixed', showCover: true, maxShadowOpacity: .45, mobileScrollSupport: false, usePortrait: true, flippingTime: 700, drawShadow: true, startZIndex: 0 });
   pf.loadFromHTML(pages);
   const carregar = () => { const c = pf.getCurrentPageIndex(); for (let i = Math.max(0, c - 3); i < Math.min(total, c + 14); i++) { const im = pages[i].firstChild; if (!im.src && (ME.logado || i + 1 <= CFG.amostra)) im.src = `/pages/v${v}/${pad(i + 1, 4)}.webp` + ((i === 0 || COM_SELO[v].includes(i + 1)) ? '?r=9' : ''); } };
+  let ultSom = 0; pf.on('changeState', e => { if (e.data === 'flipping' && Date.now() - ultSom > 250) { ultSom = Date.now(); somFolha(); } });
   pf.on('flip', e => {
-    somFolha();
     const p = e.data + 1, vis = pf.getOrientation() === 'landscape' && p > 1 ? p + 1 : p;
     if (!ME.logado && vis > CFG.amostra) { pf.turnToPage(Math.max(0, CFG.amostra - 2)); abrirModal(() => { pf.turnToPage(p - 1); }); return; }
     $('#pg').textContent = `Página ${p} de ${total}`; carregar(); guardar();
@@ -208,6 +208,8 @@ let somOn = true;
 
 // ---------- Som sutil de folha virando ----------
 let audioCtx = null;
+function acordaSom() { try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); } catch (e) {} }
+['pointerdown', 'touchstart', 'keydown', 'click'].forEach(ev => document.addEventListener(ev, acordaSom, { passive: true }));
 function somFolha() {
   if (!somOn) return;
   try {
@@ -216,7 +218,7 @@ function somFolha() {
     for (let i = 0; i < n; i++) { const t = i / n; d[i] = (Math.random() * 2 - 1) * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.6)), 2) * (0.6 + 0.4 * Math.random()); }
     const src = audioCtx.createBufferSource(); src.buffer = buf;
     const bp = audioCtx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.7; bp.frequency.setValueAtTime(1400, audioCtx.currentTime); bp.frequency.exponentialRampToValueAtTime(4200, audioCtx.currentTime + dur);
-    const g = audioCtx.createGain(); g.gain.value = 0.07;
+    const g = audioCtx.createGain(); g.gain.value = 0.35;
     src.connect(bp); bp.connect(g); g.connect(audioCtx.destination); src.start();
   } catch (e) {}
 }

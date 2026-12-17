@@ -1,5 +1,8 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 let ZOOM = 1; try { ZOOM = +localStorage.getItem('senha_zoom') || 1; } catch (e) {}
+// lado (L/R) de cada página nas imagens do livro e páginas já com o selo gravado
+const LADOS = {1:'------RLLLRRRRLLLRRRLLLRRRRLLRRRRRLLRRRLLLLRRRLLLLRRLLLLRRLLLRRRLLLLRRRLLLRRRLLLRRLLLRRRLLLRRRRLLLRRRLLLRRRLLLRRRLLLLRRLLLRRRLLLRRRLLLRRRLLLRRRLLLRRRLLLRRRLLLRRRLLLRRRLRRRLLLRRRLLLRRRLLLRRRRLLRRRRLLRRRLLLRRRLLLRRRLLLRRRRLLLRRRLLLRRLLLLRRRLLLRRRLLLRRRLLLRRRLLLRRRLLLRRRLRRRLLLRRRLLLRRRLLLRRRLLLRRLLLRRRLLLLRRRLLLRRRLLLLRRRLLLRRRRLLLRRRRLLLRRRLLLLRRRLLLRRRLLLRRRLLLRRRLLLLRRRLLLRRRLLLRRRLLLRRLLLLRRLLLRRRLLLRRRLLLRRRLLRRRLLLRRLLLRRRLLLRRRLLLRLLLRRRLLLRRRLLLLRRLLLRRRLLLRRRLLLRRRLLLRRRLLLRRRLLLRRRLLLRRRLLLRRRLLLRRRLLLRRRLLLRRRLLLRRRLLLLRRLLLRRRRLLLRRRLLLLRRRLLLLRRLLLRRRRL-',2:'-----LRRRRLLLRRRLLLRRRLLLLRRRLLLRRRLLLLRRRLLLLRRRLLLLRRRLLLLRRLLLRRRLLLLRRRRLLLRRRLLLRRRRLLLRRRRLLLRRRRLLLRRRLLLLRRRLLLLRRRLLLRRRLLLLRRRLLLLRRRRLLLRRRRLLLRRRRRLLLRRRLLLRRRRLRRRLLLRRRLLLRRRLLLRRRRLLLLRRRRLLLRRRLLLRRRLLLRRRRLLLRRRLLLLRRRLLLRRRRLRRRLLLLRRRLLLRRRRLLLRRRRLLLRRRRLLLRRRLLLRRRLLLRRRRLLLRRRLLLRRRLLLRRRLRRRRLLLRRRLLLLRRRLLLLRRRRLLLRRRLLLLRRRRRLLLRLLLRRRRLLLRRRLLLRRRLLLRLLLLRRRLLLRRRLLLRRRLLLRRRRLRRRLLLRRRLLLLRRRRLRRRLLLRRRLLLLRRRLRRRRLLLLRRRLLLRLLLLRRRLRRRLLLLRRRLLLLRRRRLRRRLLLLRRRLLLRLLLRRRRLRRRLRRRLLLLRRRRLLLRRRLLLRRRRLLLLRRRLLLLRRRLLLLRRRLLLRRRRLRRRRLLLRRRRLLLRRRLRRRRLLLRRRRLLLLLRRRLRRRRLLLLRRRRLRRRLLLRRRRLLLRRRLRRRLRRRLRRRRRL-'};
+const COM_SELO = {1:[2, 7, 168, 269, 440],2:[2, 6, 173, 243, 312, 356, 379, 406, 424, 441, 456, 464, 483, 497, 505, 509, 562, 580, 600, 613, 630, 634, 638]};
 let ME = { logado: false }, CFG = {}, LIVRO = null, vol = 1, pf = null, pendente = null;
 const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 3500); };
 const pad = (n, l = 3) => String(n).padStart(l, '0');
@@ -43,7 +46,12 @@ function montarLivro(v, paginaInicial) {
   for (let n = 1; n <= total; n++) {
     const d = document.createElement('div'); d.className = 'page' + (n === 1 || n === total ? ' hard' : ''); d.dataset.n = n;
     if (n === 1 || n === total) d.dataset.density = 'hard';
-    const img = document.createElement('img'); img.alt = 'Página ' + n; img.draggable = false; d.appendChild(img); book.appendChild(d); pages.push(d);
+    const img = document.createElement('img'); img.alt = 'Página ' + n; img.draggable = false; d.appendChild(img);
+    const frente = vol === 2 ? 5 : 6;   // páginas com cabeçalho (depois da capa e das páginas iniciais)
+    if (n > frente && n < total && !COM_SELO[vol].includes(n) && LADOS[vol][n - 1] !== '-') { const s = document.createElement('img'); s.src = '/selo-cab.png'; s.alt = ''; s.draggable = false; s.className = 'selo-cab';
+      const cx = 198.425 + (LADOS[vol][n - 1] === 'L' ? -1 : 1) * 3 * 2.8346 * 1;   // centro do cabeçalho: página esquerda (par) / direita (ímpar)
+      s.style.left = ((cx - 7.13) / 396.85 * 100).toFixed(3) + '%'; d.appendChild(s); }
+    book.appendChild(d); pages.push(d);
   }
   const availW = Math.max(300, stage.clientWidth || window.innerWidth - 32), h0 = Math.max(420, Math.min(window.innerHeight - 230, 960));
   let pw = Math.round(h0 * 2 / 3), ph = h0;

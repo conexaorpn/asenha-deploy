@@ -78,3 +78,5 @@ nav button.nav-destaque:hover,nav button.nav-destaque.on{background:#7a2c18;colo
 .tira-reflexao{text-align:center;margin:12px 0 0;padding:10px 14px;background:var(--brown);color:#f7ecd0;border-radius:4px}
 .tira-reflexao a{color:#ffe08a;cursor:pointer;text-decoration:underline;margin-left:6px}
 @media(max-width:800px){.faixa{grid-template-columns:1fr;padding:18px}}
+
+.page .selo-cab{position:absolute;top:calc(8.57% - 1.286%);width:3.593%;height:auto;pointer-events:none;-webkit-user-drag:none;user-select:none}

@@ -4,64 +4,388 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://asenha.com/">
-<title>A SENHA · Leia o Novo Testamento inteiro, todos os dias</title>
-<meta name="description" content="A SENHA: um devocional de 365 dias pelo Novo Testamento, com uma reflexão por dia. Leia grátis, como um livro de verdade.">
-<meta property="og:title" content="A SENHA · Leia o Novo Testamento inteiro, todos os dias">
-<meta property="og:description" content="365 dias, uma reflexão por dia. Leia grátis, virando as páginas.">
+<title>A SENHA | Leitura Bíblica Gratuita e Jornada de 365 Dias</title>
+<meta name="description" content="Conheça Jesus através da Palavra. Leia gratuitamente, reflita e ore em uma jornada de 365 dias, de Mateus a Judas, para repetir durante toda a vida.">
+<meta property="og:title" content="A SENHA | Leitura Bíblica Gratuita e Jornada de 365 Dias">
+<meta property="og:description" content="Leia. Releia. Permaneça. Uma jornada de 365 dias, de Mateus a Judas, com reflexão e oração. Leitura digital gratuita.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="A SENHA">
 <meta property="og:url" content="https://asenha.com/">
 <meta property="og:image" content="https://asenha.com/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A SENHA: selo de lacre com uma chave. O Novo Testamento em 365 dias.">
+<meta property="og:image:alt" content="A SENHA: selo de cera vinho com a letra S. O Novo Testamento em 365 dias.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://asenha.com/og.jpg">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#8e1a1a">
+<meta name="theme-color" content="#181512">
+<link rel="preload" as="image" href="/img/asenha-porta-palavra-de-deus-mobile.webp?v=11" media="(max-width:767px)" type="image/webp">
+<link rel="preload" as="image" href="/img/asenha-porta-palavra-de-deus.webp?v=11" media="(min-width:768px)" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://asenha.com/#site","url":"https://asenha.com/","name":"A SENHA","inLanguage":"pt-BR","description":"Jornada de leitura bíblica diária de 365 dias, de Mateus a Judas, com reflexões e orações. Leitura digital gratuita."},
+{"@type":"WebPage","@id":"https://asenha.com/#pagina","url":"https://asenha.com/","name":"A SENHA | Leitura Bíblica Gratuita e Jornada de 365 Dias","isPartOf":{"@id":"https://asenha.com/#site"},"inLanguage":"pt-BR","about":{"@id":"https://asenha.com/#vol1"}},
+{"@type":"Person","@id":"https://asenha.com/#autor","name":"Alberto Silva","jobTitle":"Idealizador de A SENHA"},
+{"@type":"Book","@id":"https://asenha.com/#vol1","name":"A SENHA, Volume 1","alternativeName":"A SENHA: Conhecendo Jesus Cristo","author":{"@id":"https://asenha.com/#autor"},"inLanguage":"pt-BR","description":"Dias 1 a 183 da jornada de leitura de A SENHA: Mateus, Marcos, Lucas e João, com reflexões e orações.","url":"https://asenha.com/#livros"},
+{"@type":"Book","@id":"https://asenha.com/#vol2","name":"A SENHA, Volume 2","alternativeName":"A SENHA: Vivendo os ensinamentos","author":{"@id":"https://asenha.com/#autor"},"inLanguage":"pt-BR","description":"Dias 184 a 365 da jornada de leitura de A SENHA: Atos dos Apóstolos, as cartas e Judas, com reflexões e orações.","url":"https://asenha.com/#livros"}
+]}
+</script>
+<script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
-<header class="top">
-  <a class="brand" href="/"><span>A SENHA</span><small>Alberto Silva</small></a>
-  <nav>
-    <button data-go="ler">Ler o livro</button>
-    <button data-go="reflexoes" class="nav-destaque">⬇ Reflexões do dia</button>
-    <button data-go="assinar">Assinar</button>
-    <button data-go="comprar">Comprar</button>
+<body class="on-home">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="top" id="topo">
+  <a class="brand" href="/" data-go="home" aria-label="A SENHA, início"><img src="/favicon.png" alt="" width="38" height="38"><span>A SENHA</span></a>
+  <button id="menubtn" class="menubtn" aria-label="Abrir o menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <nav id="menu" aria-label="Principal">
+    <button data-go="home">Início</button>
+    <button data-sec="proposito">O Propósito</button>
+    <button data-sec="jornada">A Jornada</button>
+    <button data-go="ler">Ler a Palavra</button>
+    <button data-sec="palavra-do-dia">Palavra do Dia</button>
+    <button data-sec="ide">Compartilhar</button>
+    <button data-sec="livros">Os Livros</button>
     <span id="conta"></span>
+    <button id="btn-entrar" class="nav-entrar">Entrar</button>
+    <button class="nav-cta" data-go="ler">Começar minha jornada</button>
   </nav>
 </header>
 
-<main>
+<main id="conteudo">
 <section id="home" class="view active">
-  <div class="hero">
-    <p class="kicker">Eu sou a porta; se alguém entrar por mim, salvar-se-á · João 10:9</p>
-    <h1>A SENHA</h1>
-    <p class="lead">Leia o Novo Testamento inteiro, todos os dias.<br>Uma leitura, uma reflexão e uma oração por dia, ao longo de 365 dias.</p>
-    <div class="cta"><button class="btn primary" data-go="ler">Ler grátis</button><button class="btn" data-go="reflexoes">Ver as reflexões</button></div>
-    <p class="mini">Não parar. Repita. Vamos anos.</p>
-  </div>
-  <div class="faixa">
-    <div class="faixa-txt">
-      <p class="faixa-k">REFLEXÃO DO DIA · PARA BAIXAR E COMPARTILHAR</p>
-      <h2>“Ide e pregai o evangelho, anuncie a todos a minha volta.”</h2>
-      <p>Todo dia uma arte pronta, no tamanho do <b>post</b> e do <b>Story</b>. <b>Baixe e compartilhe nas suas redes sociais</b> e leve a Palavra a quem você ama.</p>
-      <p class="faixa-pl"><b>3 reflexões grátis</b> para você começar. Depois, <b>assine por R$ 9,90/mês</b> e baixe até 3 reflexões novas por dia, o mês inteiro.</p>
-      <div class="cta"><button class="btn primary" data-go="reflexoes">Baixar a reflexão de hoje</button><button class="btn" data-go="assinar">Assinar por R$ 9,90/mês</button></div>
+
+<!-- 1. A PALAVRA NÃO PASSARÁ -->
+<section class="hm-hero" aria-labelledby="h1">
+  <picture class="hero-bg"><source media="(max-width:767px)" srcset="/img/asenha-porta-palavra-de-deus-mobile.webp?v=11"><img src="/img/asenha-porta-palavra-de-deus.webp?v=11" alt="Antiga porta de pedra aberta, com luz dourada do nascer do sol entrando por ela, ao fundo uma cidade antiga" fetchpriority="high" decoding="async"></picture>
+  <div class="hero-luz" aria-hidden="true"></div>
+  <div class="hm-in hero-in">
+    <p class="hm-kicker">Uma jornada com a Palavra para toda a vida</p>
+    <h1 id="h1"><span class="h1-selo">A SENHA</span> <span class="h1-sub">Uma jornada de leitura bíblica para toda a vida</span></h1>
+    <p class="hero-impacto">Tudo nesta vida passará.<br>A Palavra de Deus permanecerá.</p>
+    <blockquote class="versiculo hero-v"><p>“O céu e a terra passarão, mas minhas palavras de maneira nenhuma passarão.”</p><cite>Mateus 24:35</cite></blockquote>
+    <div class="hero-txt">
+      <p>Existe um caminho que conduz ao Pai.<br>Esse caminho é Jesus Cristo.</p>
+      <p>A SENHA é um convite para conhecer seus ensinamentos através de uma jornada diária de leitura, reflexão e oração. Não apenas por 365 dias. Mas por toda a vida.</p>
     </div>
-    <div id="hoje-home"></div>
+    <p class="hero-lema">Leia. Releia. Permaneça.</p>
+    <div class="hm-cta"><button class="hm-btn ouro" data-go="ler">Começar minha jornada gratuitamente</button><button class="hm-btn contorno" data-sec="proposito">Conhecer o propósito</button></div>
+    <p class="hero-info">Leitura digital gratuita mediante cadastro. Uma leitura, uma reflexão e uma oração por dia.</p>
   </div>
-  <div class="cards">
-    <article><h3>Leia grátis</h3><p>O livro inteiro, virando as páginas como num livro de verdade. Basta se cadastrar.</p></article>
-    <article><h3>Uma reflexão por dia</h3><p>Baixe a arte pronta para postar no feed e nos Stories. As 3 primeiras são grátis.</p></article>
-    <article><h3>Tudo por R$ <span class="preco">9,90</span>/mês</h3><p>Assine e baixe até 3 reflexões novas por dia, o mês inteiro.</p></article>
-    <article><h3>Em papel, na sua mão</h3><p>O livro impresso em dois volumes para ler, dar de presente e guardar.</p></article>
+</section>
+
+<!-- 2. O DESTINO DA NOSSA EXISTÊNCIA -->
+<section id="proposito" class="hm-sec t-parch" aria-labelledby="h-destino">
+  <div class="hm-in hm-grid">
+    <figure class="hm-fig rv"><img loading="lazy" decoding="async" width="1280" height="720" src="/img/asenha-caminho-horizonte-montanhas.webp?v=11" alt="Escadaria de pedra antiga subindo a montanha ao amanhecer, com o sol entre as nuvens"></figure>
+    <div class="hm-txt rv">
+      <h2 id="h-destino">Para onde estamos caminhando?</h2>
+      <p>Durante nossa existência, buscamos muitas coisas.</p>
+      <p class="linhas">Trabalhamos.<br>Construímos famílias.<br>Enfrentamos dificuldades.<br>Realizamos sonhos.<br>Acumulamos conquistas.</p>
+      <p>Mas tudo aquilo que pertence a esta terra possui um fim. Existe uma pergunta que vai além de todas as nossas conquistas:</p>
+      <p class="pergunta">Qual é o destino da nossa existência?</p>
+      <p>Jesus Cristo nos ensinou que Ele é o caminho, a verdade e a vida. Ninguém vai ao Pai senão por Ele.</p>
+      <p>A SENHA nasce de uma convicção espiritual: precisamos conhecer profundamente os ensinamentos de Jesus e permanecer em sua Palavra.</p>
+      <blockquote class="versiculo"><p>“Jesus lhe disse: Eu sou o caminho, e a verdade, e a vida. Ninguém vem ao Pai, a não ser por mim.”</p><cite>João 14:6</cite></blockquote>
+      <p class="destaque-fecha">O propósito é maior do que esta vida. O propósito é a eternidade.</p>
+    </div>
   </div>
+</section>
+
+<!-- 3. O QUE É A SENHA -->
+<section class="hm-sec t-dark" aria-labelledby="h-oque">
+  <div class="hm-in hm-grid rev">
+    <figure class="hm-fig rv"><img loading="lazy" decoding="async" width="980" height="653" src="/img/asenha-biblia-aberta.webp?v=11" alt="Bíblia antiga aberta sobre mesa de madeira, com raios de luz entrando pela janela e óculos ao lado"></figure>
+    <div class="hm-txt rv">
+      <p class="hm-kicker">O que é A SENHA?</p>
+      <h2 id="h-oque">Existe algo extraordinário na Palavra de Deus.</h2>
+      <p>A SENHA nasceu de anos de estudo, leitura e experiências espirituais. Sua proposta é simples.</p>
+      <p>Comece a ler os ensinamentos de Jesus Cristo. Talvez, no início, você não compreenda muitas coisas. Talvez algumas passagens pareçam difíceis. Talvez existam palavras cujo significado você ainda não consiga perceber.</p>
+      <p class="pergunta">Não pare. Continue lendo.</p>
+      <p>Quando chegar ao final, volte à primeira página. Leia novamente. E quando terminar outra vez, recomece.</p>
+      <p>A cada nova leitura, você poderá descobrir ensinamentos que antes passaram despercebidos, refletir sobre sua vida e aprofundar sua compreensão das Escrituras. Porque a Palavra de Deus é viva.</p>
+      <blockquote class="versiculo"><p>“Porque a palavra de Deus é viva e eficaz, e mais afiada do que toda espada de dois gumes, e que penetra até a divisão da alma e do espírito, das juntas e das medulas, e é apta para julgar os pensamentos e intenções do coração.”</p><cite>Hebreus 4:12</cite></blockquote>
+      <p class="destaque-fecha">Você não precisa compreender tudo para começar. Mas precisa começar para conhecer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. O CICLO ESPIRITUAL -->
+<section id="jornada" class="hm-sec t-madeira ciclo-sec" aria-labelledby="h-ciclo">
+  <div class="hm-in ciclo-grid">
+    <div class="ciclo-svg rv">
+<svg class="ciclo" viewBox="0 0 340 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ciclo-t"><title id="ciclo-t">Ciclo de leitura de A SENHA: comece, leia, medite, ore, conclua e recomece. 365 dias, permaneça na Palavra.</title><defs><marker id="cyclearr" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#B99A5F"/></marker></defs><circle cx="170" cy="170" r="112" fill="none" stroke="#49392D" stroke-width="1"/><path d="M 195.19451808651286 60.870552744053654 A 112 112 0 0 1 251.91161458134712 93.61618367300017" fill="none" stroke="#B99A5F" stroke-width="1.8" marker-end="url(#cyclearr)"/><path d="M 277.10613266786 137.25436907105347 A 112 112 0 0 1 277.10613266786 202.74563092894653" fill="none" stroke="#B99A5F" stroke-width="1.8" marker-end="url(#cyclearr)"/><path d="M 251.91161458134712 246.38381632699983 A 112 112 0 0 1 195.19451808651286 279.12944725594633" fill="none" stroke="#B99A5F" stroke-width="1.8" marker-end="url(#cyclearr)"/><path d="M 144.80548191348714 279.12944725594633 A 112 112 0 0 1 88.0883854186529 246.38381632699983" fill="none" stroke="#B99A5F" stroke-width="1.8" marker-end="url(#cyclearr)"/><path d="M 62.89386733214003 202.74563092894655 A 112 112 0 0 1 62.89386733214002 137.25436907105353" fill="none" stroke="#B99A5F" stroke-width="1.8" marker-end="url(#cyclearr)"/><path d="M 88.08838541865289 93.61618367300018 A 112 112 0 0 1 144.80548191348709 60.87055274405367" fill="none" stroke="#B99A5F" stroke-width="1.8" marker-end="url(#cyclearr)"/><circle cx="170" cy="170" r="69" fill="#241D17" stroke="#B99A5F"/><g  text-anchor="middle" fill="#EAD6AF"><text x="170" y="147" font-size="24">365</text><text x="170" y="164" font-size="10" letter-spacing="3">DIAS</text><text x="170" y="186" font-size="12">PERMANEÇA</text><text x="170" y="202" font-size="12">NA PALAVRA</text></g><g><circle cx="170" cy="58" r="30" fill="#30251D" stroke="#B99A5F"/><text x="170" y="55" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#EAD6AF">COMECE</text><text x="170" y="67" text-anchor="middle" font-size="7.5" fill="#D8C9B5">A leitura</text></g><g><circle cx="266.99484522385717" cy="114" r="30" fill="#30251D" stroke="#B99A5F"/><text x="266.99484522385717" y="111" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#EAD6AF">LEIA</text><text x="266.99484522385717" y="123" text-anchor="middle" font-size="7.5" fill="#D8C9B5">Todos os dias</text></g><g><circle cx="266.99484522385717" cy="226" r="30" fill="#30251D" stroke="#B99A5F"/><text x="266.99484522385717" y="223" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#EAD6AF">MEDITE</text><text x="266.99484522385717" y="235" text-anchor="middle" font-size="7.5" fill="#D8C9B5">Na Palavra</text></g><g><circle cx="170" cy="282" r="30" fill="#30251D" stroke="#B99A5F"/><text x="170" y="279" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#EAD6AF">ORE</text><text x="170" y="291" text-anchor="middle" font-size="7.5" fill="#D8C9B5">Com fé</text></g><g><circle cx="73.00515477614286" cy="226" r="30" fill="#30251D" stroke="#B99A5F"/><text x="73.00515477614286" y="223" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#EAD6AF">CONCLUA</text><text x="73.00515477614286" y="235" text-anchor="middle" font-size="7.5" fill="#D8C9B5">Um ciclo</text></g><g><circle cx="73.00515477614287" cy="113.99999999999999" r="30" fill="#30251D" stroke="#B99A5F"/><text x="73.00515477614287" y="110.99999999999999" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#EAD6AF">RECOMECE</text><text x="73.00515477614287" y="122.99999999999999" text-anchor="middle" font-size="7.5" fill="#D8C9B5">Volte ao início</text></g></svg>
+    </div>
+    <div class="hm-txt rv">
+      <p class="hm-kicker">A Jornada</p>
+      <h2 id="h-ciclo">365 dias são apenas o começo.</h2>
+      <p>O objetivo de A SENHA não é fazer você terminar um livro. É incentivar você a permanecer na Palavra durante toda a sua vida.</p>
+      <p>Ao terminar os 365 dias, volte ao início. Continue lendo, refletindo, orando e buscando viver os ensinamentos de Jesus Cristo.</p>
+      <ol class="ciclo-lista"><li>Comece a leitura.</li><li>Leia diariamente.</li><li>Reflita sobre a Palavra.</li><li>Ore.</li><li>Conclua os 365 dias.</li><li>Volte ao início.</li></ol>
+      <blockquote class="versiculo"><p>“Dizia, pois, Jesus aos judeus que criam nele: Se vós permanecerdes em minha palavra, verdadeiramente sereis meus discípulos. E conhecereis a verdade, e a verdade vos libertará.”</p><cite>João 8:31-32</cite></blockquote>
+      <div class="hm-cta esq"><button class="hm-btn ouro" data-go="ler">Iniciar meu primeiro ciclo</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. JESUS CRISTO É O CAMINHO -->
+<section class="hm-sec t-ivory" aria-labelledby="h-jesus">
+  <div class="hm-in">
+    <div class="hm-grid">
+      <figure class="hm-fig rv"><img loading="lazy" decoding="async" width="1216" height="704" src="/img/asenha-pergaminho-evangelhos.webp?v=11" alt="Pergaminho antigo desenrolado sobre mesa de madeira, com uma vela acesa e dois carimbos de latão"></figure>
+      <div class="hm-txt rv">
+        <h2 id="h-jesus">Conheça Jesus através das Escrituras.</h2>
+        <p>O Novo Testamento apresenta a vida, os ensinamentos, a morte e a ressurreição de Jesus Cristo. Apresenta também o nascimento da Igreja, a expansão do Evangelho e os ensinamentos fundamentais para a caminhada cristã.</p>
+        <p>A SENHA organiza uma jornada de leitura de Mateus a Judas, permitindo que você conheça essas passagens diariamente, acompanhadas de reflexões e orações.</p>
+        <p class="pergunta">A Palavra nos apresenta Cristo. E Cristo nos apresenta o caminho para o Pai.</p>
+        <p class="refs">Veja também: João 1:1 · João 1:14 · João 5:39 · João 17:3</p>
+      </div>
+    </div>
+    <div class="vol-cards rv">
+      <article class="vol-card"><p class="vol-n">Volume 1</p><h3>Conhecendo Jesus Cristo</h3><p>Mateus, Marcos, Lucas e João.</p><p class="vol-d">Dias 1 a 183</p></article>
+      <article class="vol-card"><p class="vol-n">Volume 2</p><h3>Vivendo os ensinamentos</h3><p>Atos dos Apóstolos, as cartas e Judas.</p><p class="vol-d">Dias 184 a 365</p></article>
+    </div>
+    <p class="nota-apoc">O livro de Apocalipse não integra este plano específico de leitura.</p>
+  </div>
+</section>
+
+<!-- 6. LEIA, MEDITE E ORE -->
+<section class="hm-sec t-parch" aria-labelledby="h-pilares">
+  <div class="hm-in">
+    <h2 id="h-pilares" class="centro">Leia, medite e ore.</h2>
+    <div class="pilares">
+      <article class="pilar rv"><img loading="lazy" decoding="async" width="600" height="323" src="/img/asenha-leia-palavra.webp?v=11" alt="Bíblia antiga aberta sobre madeira, iluminada por luz dourada"><h3>Leia</h3><p>Conheça a Palavra de Deus e os ensinamentos de Jesus Cristo.</p><p class="refs">Romanos 10:17</p></article>
+      <article class="pilar rv"><img loading="lazy" decoding="async" width="1400" height="933" src="/img/asenha-cruz-amanhecer.webp?v=11" alt="Cruz de madeira sobre uma colina, com o sol nascendo entre as montanhas"><h3>Medite</h3><p>Reflita sobre os ensinamentos e busque aplicá-los à sua vida.</p><p class="refs">Josué 1:8</p></article>
+      <article class="pilar rv"><img loading="lazy" decoding="async" width="580" height="435" src="/img/asenha-maos-em-oracao.webp?v=11" alt="Mãos unidas em oração sobre a Bíblia aberta"><h3>Ore</h3><p>Reserve um momento para conversar com Deus, agradecer e apresentar suas preocupações ao Pai em nome de Jesus.</p><p class="refs">João 16:23 · 1 Tessalonicenses 5:17</p></article>
+    </div>
+    <p class="destaque-fecha centro rv">Não permita que a Palavra permaneça apenas nas páginas. Permita que seus ensinamentos façam parte da sua vida.</p>
+    <p class="refs centro">Tiago 1:22</p>
+  </div>
+</section>
+
+<!-- 7. LEITURA DIGITAL GRATUITA -->
+<section id="leitura-gratis" class="hm-sec t-dark" aria-labelledby="h-gratis">
+  <div class="hm-in hm-grid rev">
+    <figure class="hm-fig rv"><img loading="lazy" decoding="async" width="1129" height="630" src="/img/asenha-leitura-digital-celular-tablet.webp?v=11" alt="Bíblia aberta, xícara de café e um tablet mostrando o leitor digital de A SENHA sobre uma mesa de madeira, diante de uma janela ao amanhecer"></figure>
+    <div class="hm-txt rv">
+      <p class="hm-kicker">Leitura digital totalmente gratuita</p>
+      <h2 id="h-gratis">A Palavra ao seu alcance, onde quer que você esteja.</h2>
+      <p>A SENHA está disponível em formato digital gratuitamente. Você poderá acessar os dois volumes, acompanhar os 365 dias de leitura, conhecer os ensinamentos das Escrituras, refletir e orar. Tudo isso pelo celular, tablet ou computador. Basta realizar o cadastro gratuito.</p>
+      <ul class="check"><li>Acesso digital gratuito aos dois volumes.</li><li>365 dias de leitura.</li><li>Reflexões diárias.</li><li>Orações diárias.</li><li>Leitura pelo celular ou computador.</li><li>Possibilidade de retornar ao início quantas vezes desejar.</li></ul>
+      <p>Ao concluir a leitura, volte ao início e continue sua jornada.</p>
+      <div class="hm-cta esq"><button class="hm-btn ouro" data-go="ler">Ler A SENHA gratuitamente</button></div>
+      <p class="mini-claro">A compra dos livros impressos é opcional.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. LEITOR DIGITAL -->
+<section id="leitor" class="hm-sec t-madeira leitor-sec" aria-labelledby="h-leitor">
+  <div class="hm-in centro">
+    <h2 id="h-leitor">Abra as páginas. Comece sua jornada.</h2>
+    <p class="sub">Um livro de verdade, virando as páginas, no seu celular ou computador. Escolha o volume e o dia, aumente a letra, compartilhe e, se quiser, leia com música de fundo.</p>
+    <div class="capas-duplas rv">
+      <button class="capa-btn" data-ler-vol="1" aria-label="Abrir o Volume 1 no leitor"><img loading="lazy" decoding="async" width="480" height="720" src="/img/asenha-livro-volume-1.webp?v=11" alt="Capa do livro A SENHA, Volume 1, com o selo de cera vinho"><span>Volume 1 · Mateus a João</span></button>
+      <button class="capa-btn" data-ler-vol="2" aria-label="Abrir o Volume 2 no leitor"><img loading="lazy" decoding="async" width="480" height="720" src="/img/asenha-livro-volume-2.webp?v=11" alt="Capa do livro A SENHA, Volume 2, com o selo de cera vinho"><span>Volume 2 · Atos a Judas</span></button>
+    </div>
+    <div class="hm-cta"><button class="hm-btn ouro" data-go="ler">Abrir o leitor</button><button id="btn-continuar" class="hm-btn contorno" hidden>Continuar de onde parei</button></div>
+    <p class="mini-claro">Seleção de volume e de dia · tamanho da letra · compartilhamento · música opcional · cadastro gratuito.</p>
+  </div>
+</section>
+
+<!-- 9. QUANDO A PALAVRA FAZ PARTE DA VIDA -->
+<section class="hm-sec t-parch" aria-labelledby="h-vida">
+  <div class="hm-in hm-grid">
+    <figure class="hm-fig rv"><img loading="lazy" decoding="async" width="980" height="735" src="/img/asenha-oracao-diaria.webp?v=11" alt="Mulher sentada ao lado de uma janela, de mãos unidas em oração, com um livro no colo e a luz dourada da manhã"></figure>
+    <div class="hm-txt rv">
+      <h2 id="h-vida">A transformação começa quando a Palavra deixa de ser apenas uma leitura.</h2>
+      <p>Existem momentos em que enfrentamos dificuldades financeiras. Problemas familiares. Preocupações com a saúde. Incertezas sobre o amanhã. Angústias que muitas vezes não conseguimos compartilhar com ninguém.</p>
+      <p>A experiência que deu origem a A SENHA está relacionada à convicção de que a permanência na Palavra transforma nossa maneira de compreender essas situações e de buscar a presença de Deus. Ao longo dessa caminhada, podemos encontrar novos entendimentos, consolo, esperança, fortalecimento da fé e uma perspectiva diferente sobre nossa existência.</p>
+      <p>O propósito não é apenas encontrar respostas para os problemas desta terra. É conhecer Deus e manter os olhos voltados para a eternidade.</p>
+      <p class="refs">Romanos 12:2 · Mateus 6:33 · João 17:3</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10. PALAVRA DO DIA -->
+<section id="palavra-do-dia" class="hm-sec t-dark pdd-sec" aria-labelledby="h-pdd">
+  <div class="pdd-bg" aria-hidden="true"></div>
+  <div class="hm-in">
+    <p class="hm-kicker centro">Palavra do Dia</p>
+    <h2 id="h-pdd" class="centro">Antes de enfrentar o mundo, reserve um momento com Deus.</h2>
+    <!--PDD-->
+  </div>
+</section>
+
+<!-- 11. O IDE -->
+<section id="ide" class="hm-sec t-parch" aria-labelledby="h-ide">
+  <div class="hm-in">
+    <div class="hm-txt centro rv">
+      <p class="hm-kicker">Compartilhe a Palavra</p>
+      <h2 id="h-ide">Talvez alguém esteja esperando pela Palavra que você pode compartilhar.</h2>
+      <p>Todos os dias, milhares de pessoas enfrentam dificuldades que não conseguem expressar. Pessoas que precisam de esperança. Pessoas que precisam de consolo. Pessoas que precisam conhecer Jesus Cristo.</p>
+      <p>Uma mensagem compartilhada por você pode alcançar alguém em um momento importante de sua vida. Utilize suas redes sociais para levar a Palavra adiante.</p>
+      <blockquote class="versiculo centro"><p>“E disse-lhes: Ide por todo o mundo, pregai o Evangelho a toda criatura.”</p><cite>Marcos 16:15</cite></blockquote>
+    </div>
+    <div class="telas rv" aria-label="Exemplos reais das artes de A SENHA no Instagram, no Facebook e no WhatsApp">
+      <figure class="tela"><div class="fone fone-story"><img loading="lazy" decoding="async" src="/img/asenha-reflexao-story-dia-200.webp?v=11" width="360" height="640" alt="Arte de reflexão de A SENHA no formato Story, dia 200"></div><figcaption>Instagram Stories</figcaption></figure>
+      <figure class="tela"><div class="fone fone-feed"><img loading="lazy" decoding="async" src="/thumbs/200.jpg" width="400" height="500" alt="Arte de reflexão de A SENHA no formato Feed, dia 200"></div><figcaption>Instagram Feed</figcaption></figure>
+      <figure class="tela"><div class="fone fone-feed"><img loading="lazy" decoding="async" src="/thumbs/300.jpg" width="400" height="500" alt="Arte de reflexão de A SENHA no formato Feed, dia 300"></div><figcaption>Facebook</figcaption></figure>
+      <figure class="tela"><div class="fone fone-zap"><div class="balao"><img loading="lazy" decoding="async" src="/thumbs/120.jpg" width="400" height="500" alt="Arte de reflexão de A SENHA compartilhada no WhatsApp, dia 120"></div></div><figcaption>WhatsApp</figcaption></figure>
+    </div>
+    <div class="hm-cta"><button class="hm-btn vinho" data-go="reflexoes">Quero compartilhar a Palavra</button></div>
+    <p class="mini-escuro centro">As três primeiras artes estão disponíveis gratuitamente.</p>
+  </div>
+</section>
+
+<!-- 12. O PROPÓSITO DO AUTOR -->
+<section class="hm-sec t-dark autor-sec" aria-labelledby="h-autor">
+  <div class="hm-in autor-in rv">
+    <img class="autor-selo" loading="lazy" decoding="async" src="/favicon.png" width="96" height="96" alt="Selo de cera vinho com a letra S, símbolo de A SENHA">
+    <p class="hm-kicker">Por que nasceu A SENHA?</p>
+    <h2 id="h-autor">Uma experiência espiritual. Uma convicção de fé. Um propósito voltado para a eternidade.</h2>
+    <div class="carta">
+      <p>A SENHA não nasceu simplesmente da vontade de escrever um livro. Nasceu de uma experiência espiritual que marcou minha vida.</p>
+      <p>Depois de anos de estudo, leitura e reflexão, passei a compreender algo que considero extraordinário na Palavra de Deus. Acredito que, quando uma pessoa começa a ler os ensinamentos de Jesus Cristo e permanece nessa leitura, algo muito profundo pode acontecer em sua caminhada espiritual.</p>
+      <p>Não precisa compreender tudo no primeiro momento. É necessário começar. Ler. Terminar. Voltar ao início. E permanecer.</p>
+      <p>Essa convicção nasceu da minha própria experiência e dos relatos de outras pessoas que também encontraram na Palavra uma transformação em suas vidas. A SENHA existe para compartilhar essa experiência.</p>
+      <p>Meu propósito é disponibilizar essa jornada para que outras pessoas também possam conhecer os ensinamentos de Jesus Cristo, fortalecer sua fé e buscar uma relação cada vez mais próxima com Deus. Porque acredito que nosso objetivo maior não termina nesta terra. Nosso propósito é a eternidade. É o céu. É estar com Deus.</p>
+      <p class="assina">Alberto Silva<small>Idealizador de A SENHA</small></p>
+    </div>
+    <blockquote class="versiculo centro"><p>“A ele convém crescer, porém a mim diminuir.”</p><cite>João 3:30</cite></blockquote>
+  </div>
+</section>
+
+<!-- 13. OS LIVROS FÍSICOS -->
+<section id="livros" class="hm-sec t-madeira" aria-labelledby="h-livros">
+  <div class="hm-in">
+    <div class="centro rv">
+      <p class="hm-kicker">Os livros físicos · opcional</p>
+      <h2 id="h-livros">Leve A SENHA para dentro da sua casa.</h2>
+      <p class="sub">A mesma jornada espiritual, agora em dois volumes impressos, para acompanhar você e sua família.</p>
+    </div>
+    <div class="livros-cena rv">
+      <img class="lv lv1" loading="lazy" decoding="async" width="480" height="720" src="/img/asenha-livro-volume-1.webp?v=11" alt="Capa do Volume 1 de A SENHA, com o selo de cera vinho sobre fundo de pergaminho">
+      <img class="lv lv2" loading="lazy" decoding="async" width="480" height="720" src="/img/asenha-livro-volume-2.webp?v=11" alt="Capa do Volume 2 de A SENHA, com o selo de cera vinho sobre fundo de pergaminho">
+    </div>
+    <p class="texto-largo">Você pode realizar toda a jornada gratuitamente através da nossa plataforma digital. Mas, se prefere sentir as páginas entre suas mãos, estabelecer um momento de leitura longe das telas ou ter os livros em sua casa, A SENHA também está disponível em uma edição impressa, dividida em dois volumes. Uma obra para ler, reler, guardar, presentear e utilizar durante toda a vida.</p>
+    <div class="vol-cards escuro rv">
+      <article class="vol-card"><p class="vol-n">Volume 1</p><h3>Mateus, Marcos, Lucas e João</h3><p class="vol-d">Dias 1 a 183</p><p>Apresenta a vida e os ensinamentos de Jesus Cristo através dos quatro Evangelhos.</p><a class="hm-btn ouro buy-v1" target="_blank" rel="noopener">Comprar Volume 1</a></article>
+      <article class="vol-card"><p class="vol-n">Volume 2</p><h3>Atos dos Apóstolos, as cartas e Judas</h3><p class="vol-d">Dias 184 a 365</p><p>Apresenta a expansão do Evangelho e os ensinamentos para a caminhada cristã.</p><a class="hm-btn ouro buy-v2" target="_blank" rel="noopener">Comprar Volume 2</a></article>
+    </div>
+    <div class="hm-grid fam">
+      <figure class="hm-fig rv"><img loading="lazy" decoding="async" width="1500" height="837" src="/img/asenha-familia-leitura-biblica.webp?v=11" alt="Família reunida no sofá de uma sala acolhedora, lendo a Bíblia juntos ao fim da tarde"></figure>
+      <div class="hm-txt rv">
+        <h3>A Palavra dentro de casa</h3>
+        <ul class="check"><li>Leitura individual.</li><li>Leitura diária em família.</li><li>Estudos bíblicos.</li><li>Pequenos grupos.</li><li>Presentes para familiares e amigos.</li><li>Bibliotecas de igrejas.</li><li>Momentos de oração e reflexão.</li></ul>
+      </div>
+    </div>
+    <p class="destaque-fecha centro">Um livro para sua casa. Uma Palavra para sua vida. Um presente para quem você ama.</p>
+  </div>
+</section>
+
+<!-- 14. DIGITAL OU IMPRESSO -->
+<section class="hm-sec t-ivory" aria-labelledby="h-comp">
+  <div class="hm-in">
+    <h2 id="h-comp" class="centro">Digital ou impresso?</h2>
+    <div class="comparar rv">
+      <article class="comp"><h3>A SENHA digital</h3><p class="comp-tag">Gratuito mediante cadastro</p><ul class="check"><li>Acesso aos dois volumes.</li><li>Leitura diária.</li><li>Reflexões e orações.</li><li>Disponível pelo celular ou computador.</li><li>Possibilidade de reler continuamente.</li></ul><button class="hm-btn vinho" data-go="ler">Começar gratuitamente</button></article>
+      <article class="comp"><h3>A SENHA impresso</h3><p class="comp-tag">Disponível para compra</p><ul class="check"><li>Dois volumes físicos.</li><li>Jornada de 365 dias.</li><li>Leitura sem depender de telas.</li><li>Possibilidade de guardar e presentear.</li><li>Ideal para leitura individual ou em família.</li></ul><button class="hm-btn contorno-vinho" data-sec="livros">Conhecer os livros</button></article>
+    </div>
+    <p class="texto-largo centro">Independentemente da versão escolhida, o propósito permanece o mesmo: conhecer Jesus Cristo e permanecer na Palavra. A compra dos livros físicos não é necessária para participar da jornada digital.</p>
+  </div>
+</section>
+
+<!-- 15. ASSINATURA DAS ARTES -->
+<section id="assinatura" class="hm-sec t-dark" aria-labelledby="h-ass">
+  <div class="hm-in centro">
+    <p class="hm-kicker">Reflexões para compartilhar</p>
+    <h2 id="h-ass">Ajude a levar a Palavra mais longe.</h2>
+    <p class="sub">Todos os dias, compartilhe mensagens inspiradas nas Escrituras através das artes de reflexão de A SENHA.</p>
+    <div class="ass-box rv">
+      <p class="ass-preco">R$ <span class="preco">9,90</span><small>por mês</small></p>
+      <ul class="check">
+        <li>Acesso às 365 artes de reflexão.</li>
+        <li>Formato Feed: 1080 × 1350.</li>
+        <li>Formato Stories: 1080 × 1920.</li>
+        <li>Até três novas reflexões para baixar diariamente.</li>
+        <li>Feed e Stories do mesmo dia contam como um download.</li>
+        <li>Possibilidade de baixar novamente reflexões já adquiridas.</li>
+        <li>Cancelamento quando desejar.</li>
+      </ul>
+      <p class="ass-aviso"><strong>A leitura digital dos dois volumes permanece gratuita.</strong> A assinatura refere-se exclusivamente aos recursos adicionais de download das artes.</p>
+      <div class="hm-cta"><button class="hm-btn ouro" data-go="reflexoes">Acessar as reflexões</button><button class="hm-btn contorno" data-go="assinar">Assinar</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16. CASA DE ORAÇÃO -->
+<section class="hm-sec t-parch oracao-sec" aria-labelledby="h-oracao">
+  <div class="hm-in hm-grid">
+    <div class="hm-txt rv">
+      <h2 id="h-oracao">Você não precisa caminhar sozinho.</h2>
+      <p>Existem momentos em que faltam palavras. Momentos em que somente Deus conhece aquilo que carregamos no coração.</p>
+      <p class="linhas">Reserve um momento para orar.<br>Apresente suas preocupações ao Pai.<br>Agradeça.<br>Busque direção.<br>Permaneça na fé.</p>
+      <p class="refs">Tiago 5:16 · Filipenses 4:6-7</p>
+    </div>
+    <figure class="hm-fig rv"><img loading="lazy" decoding="async" width="1200" height="800" src="/img/asenha-lamparina-oracao.webp?v=11" alt="Lamparina de azeite acesa sobre uma pedra, em ambiente silencioso de oração"></figure>
+  </div>
+</section>
+
+<!-- 17. PERGUNTAS FREQUENTES -->
+<section id="faq" class="hm-sec t-ivory" aria-labelledby="h-faq">
+  <div class="hm-in faq-in">
+    <h2 id="h-faq" class="centro">Perguntas frequentes</h2>
+    <details class="faq" open><summary>O que é A SENHA?</summary><p>A SENHA é um projeto cristão que propõe uma jornada contínua de leitura, reflexão e oração, fundamentada nos ensinamentos das Escrituras e centrada em Jesus Cristo.</p></details>
+    <details class="faq"><summary>Como começar a ler a Bíblia?</summary><p>Reserve um momento diário, comece pelos Evangelhos e procure compreender os ensinamentos progressivamente. A SENHA organiza uma jornada de 365 dias para auxiliar nessa prática.</p></details>
+    <details class="faq"><summary>Preciso entender tudo quando começo a ler?</summary><p>Não. A compreensão pode se aprofundar através da leitura, do estudo, da oração e da reflexão. O importante é continuar buscando conhecimento da Palavra.</p></details>
+    <details class="faq"><summary>Como posso me aproximar de Deus?</summary><p>As Escrituras apresentam Jesus Cristo como o caminho para o Pai. Conhecer seus ensinamentos, orar e procurar viver aquilo que Ele ensinou são práticas fundamentais da caminhada cristã.</p></details>
+    <details class="faq"><summary>Posso ler o Novo Testamento pela internet?</summary><p>Sim. A SENHA disponibiliza gratuitamente seu plano de leitura digital, que compreende os livros de Mateus a Judas.</p></details>
+    <details class="faq"><summary>A SENHA é gratuito?</summary><p>Sim. O acesso digital aos dois volumes é gratuito mediante cadastro.</p></details>
+    <details class="faq"><summary>Preciso comprar o livro físico?</summary><p>Não. A aquisição dos dois volumes impressos é opcional.</p></details>
+    <details class="faq"><summary>O que acontece depois dos 365 dias?</summary><p>A proposta é retornar ao início e começar um novo ciclo, permanecendo continuamente na Palavra.</p></details>
+    <details class="faq"><summary>Quantos volumes existem?</summary><p>A obra é dividida em dois volumes. O primeiro contempla Mateus, Marcos, Lucas e João. O segundo contempla Atos dos Apóstolos, as cartas e Judas.</p></details>
+    <details class="faq"><summary>A SENHA inclui Apocalipse?</summary><p>Não. O plano de leitura foi elaborado intencionalmente com os livros de Mateus a Judas.</p></details>
+    <details class="faq"><summary>Existe uma reflexão bíblica diária?</summary><p>Sim. A jornada contém reflexões correspondentes aos 365 dias de leitura.</p></details>
+    <details class="faq"><summary>Qual é o propósito de A SENHA?</summary><p>Incentivar as pessoas a conhecerem Jesus Cristo através das Escrituras, permanecerem na Palavra e aprofundarem sua caminhada de fé, mantendo seus olhos voltados para a eternidade.</p></details>
+  </div>
+</section>
+
+<!-- 18. CONVITE FINAL -->
+<section class="hm-final" aria-labelledby="h-final">
+  <img class="final-bg" loading="lazy" decoding="async" width="906" height="553" src="/img/asenha-porta-aberta-caminho.webp?v=11" alt="Antiga porta de pedra aberta, com luz dourada entrando e um caminho de pedras entre oliveiras e montanhas" aria-hidden="false">
+  <div class="final-veu" aria-hidden="true"></div>
+  <div class="hm-in final-in rv">
+    <h2 id="h-final">A porta está aberta.</h2>
+    <p>Tudo aquilo que pertence a esta terra passará. Mas as palavras de Jesus permanecerão. Existe um caminho para o Pai. Esse caminho é Jesus Cristo.</p>
+    <p class="linhas">Comece hoje.<br>Leia.<br>Reflita.<br>Ore.</p>
+    <p>Quando terminar, volte ao início. Permaneça na Palavra.</p>
+    <p class="final-frase">365 dias são apenas o começo.</p>
+    <div class="hm-cta"><button class="hm-btn ouro" data-go="ler">Começar minha jornada gratuitamente</button></div>
+    <p class="final-inst"><strong>A SENHA</strong><br>A Palavra permanece. O caminho é Jesus. O propósito é a eternidade.</p>
+  </div>
+</section>
+
+<!-- 19. RODAPÉ -->
+<footer class="hm-foot">
+  <div class="hm-in foot-grid">
+    <div class="foot-marca"><img src="/favicon.png" alt="" width="64" height="64" loading="lazy"><p class="foot-nome">A SENHA</p><p class="foot-lema">Leia. Releia. Permaneça.</p><p>A Palavra permanece. O caminho é Jesus. O propósito é a eternidade.</p></div>
+    <nav class="foot-nav" aria-label="Rodapé">
+      <p class="foot-t">Navegue</p>
+      <button data-sec="proposito">O propósito</button><button data-go="ler">Leitura digital</button><button data-sec="livros">Os livros físicos</button><button data-sec="palavra-do-dia">Palavra do Dia</button><button data-go="reflexoes">Reflexões</button><button data-sec="faq">Perguntas frequentes</button>
+    </nav>
+    <div class="foot-cred">
+      <p class="foot-t">Direitos e créditos</p>
+      <p>© 2026 Alberto Silva. Todos os direitos reservados.</p>
+      <p>Texto bíblico: Bíblia Livre (BLIVRE), Textus Receptus, © Diego Santos, Mario Sérgio e Marco Teles, licença <a href="https://creativecommons.org/licenses/by/3.0/br/" target="_blank" rel="noopener">CC BY 3.0 BR</a>.</p>
+    </div>
+  </div>
+</footer>
 </section>
 
 <section id="ler" class="view">
@@ -110,7 +434,7 @@
 </section>
 </main>
 
-<footer><p>© 2026 Alberto Silva. Todos os direitos reservados. Texto bíblico: Bíblia Livre (BLIVRE), Textus Receptus, © Diego Santos, Mario Sérgio e Marco Teles, licença <a href="https://creativecommons.org/licenses/by/3.0/br/" target="_blank" rel="noopener">CC BY 3.0 BR</a>.</p></footer>
+<footer class="rodape-views"><p>© 2026 Alberto Silva. Todos os direitos reservados. Texto bíblico: Bíblia Livre (BLIVRE), Textus Receptus, © Diego Santos, Mario Sérgio e Marco Teles, licença <a href="https://creativecommons.org/licenses/by/3.0/br/" target="_blank" rel="noopener">CC BY 3.0 BR</a>.</p></footer>
 
 <div id="modal" class="modal" hidden>
   <form id="formcad" class="modalbox">
@@ -124,6 +448,15 @@
     <p id="erro" class="erro"></p>
     <button class="btn primary" type="submit">Continuar</button>
   </form>
+</div>
+<div id="fimciclo" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="h-fim">
+  <div class="modalbox fimbox">
+    <button type="button" class="x" data-close-fim>×</button>
+    <img src="/favicon.png" alt="" width="72" height="72">
+    <h3 id="h-fim">Você concluiu um ciclo. Sua jornada não terminou.</h3>
+    <p>A Palavra permanece.<br>Volte ao início e continue caminhando.</p>
+    <button id="btn-recomecar" class="btn primary">Recomeçar minha jornada</button>
+  </div>
 </div>
 <div id="toast"></div>
 <audio id="bgm" src="/musica.mp3" loop preload="none"></audio>

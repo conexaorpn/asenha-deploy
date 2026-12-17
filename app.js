@@ -28,12 +28,34 @@ $('#formcad').onsubmit = async e => {
 
 function ir(v) {
   $$('.view').forEach(s => s.classList.toggle('active', s.id === v));
+  document.body.classList.toggle('on-home', v === 'home'); const mn = $('#menu'); if (mn) { mn.classList.remove('aberto'); const mb = $('#menubtn'); if (mb) mb.setAttribute('aria-expanded', 'false'); } topoScroll();
   $$('nav [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === v));
   history.replaceState(null, '', v === 'home' ? location.pathname : '#' + v);
   if (v === 'ler') iniciarLivro(); if (v === 'reflexoes') iniciarReflexoes();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 $$('[data-go]').forEach(b => b.onclick = () => ir(b.dataset.go));
+function topoScroll() { const t = $('.top'); if (t) t.classList.toggle('rolou', window.scrollY > 40 || !document.body.classList.contains('on-home')); }
+window.addEventListener('scroll', topoScroll, { passive: true });
+function irSecao(id) {
+  const rolar = () => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };
+  if (!$('#home').classList.contains('active')) { ir('home'); setTimeout(rolar, 120); } else rolar();
+  const mn = $('#menu'); if (mn) mn.classList.remove('aberto');
+}
+$$('[data-sec]').forEach(b => b.onclick = () => irSecao(b.dataset.sec));
+(() => { const mb = $('#menubtn'), mn = $('#menu'); if (mb) mb.onclick = () => { const a = mn.classList.toggle('aberto'); mb.setAttribute('aria-expanded', a ? 'true' : 'false'); }; })();
+const be = $('#btn-entrar'); if (be) be.onclick = () => { if (ME.logado) return; abrirModal(() => ir('ler')); };
+// capas dos volumes -> abre o leitor no volume escolhido
+$$('[data-ler-vol]').forEach(b => b.onclick = () => { ir('ler'); setTimeout(() => montarLivro(+b.dataset.lerVol, 1), 60); });
+// Palavra do Dia (HTML vem do servidor; os botões são ligados por delegação)
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-pdd]'); if (!b) return;
+  const d = +b.dataset.dia;
+  if (b.dataset.pdd === 'ler') { ir('ler'); setTimeout(() => irParaDia(d), 300); }
+  else if (b.dataset.pdd === 'compartilhar') ir('reflexoes');
+  else ir('ler');
+});
+topoScroll();
 
 
 // ---------- Livro ----------
@@ -65,6 +87,7 @@ function montarLivro(v, paginaInicial) {
     const p = e.data + 1, vis = pf.getOrientation() === 'landscape' && p > 1 ? p + 1 : p;
     if (!ME.logado && vis > CFG.amostra) { pf.turnToPage(Math.max(0, CFG.amostra - 2)); abrirModal(() => { pf.turnToPage(p - 1); }); return; }
     $('#pg').textContent = `Página ${p} de ${total}`; carregar(); guardar();
+    if (vol === 2 && p >= total - 1 && !fimMostrado) { fimMostrado = true; setTimeout(() => { $('#fimciclo').hidden = false; }, 900); }
   });
   pf.on('init', carregar);
   const ini = Math.max(0, Math.min(total - 1, (paginaInicial || 1) - 1));
@@ -97,6 +120,9 @@ $('#compartilhar').onclick = async () => {
 };
 
 // ---------- Reflexões ----------
+let fimMostrado = false;
+$$('[data-close-fim]').forEach(b => b.onclick = () => $('#fimciclo').hidden = true);
+const brc = $('#btn-recomecar'); if (brc) brc.onclick = () => { $('#fimciclo').hidden = true; fimMostrado = false; $$('.tabs button').forEach(x => x.classList.toggle('on', x.dataset.vol === '1')); montarLivro(1, 1); };
 let gradeFeita = false; const nomeLivro = d => { let l = ''; for (const b of LIVRO.books) if (b.dia <= d) l = b.livro; return l; };
 function marcarBaixados() { $$('.dia').forEach(c => c.classList.toggle('baixado', ME.logado && ME.baixados.includes(+c.dataset.d))); }
 function cardDia(d, grande) {
@@ -120,7 +146,7 @@ async function baixar(d, f) {
   const blob = await r.blob(), a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `A-SENHA-dia-${d}-${f}.png`; document.body.appendChild(a); a.click(); a.remove();
   await carregarMe(); toast(ME.assinante ? `Download feito! Restam ${ME.cota ? ME.cota.hoje : 0} novas hoje.` : `Download feito! Restam ${ME.restantes} grátis.`);
 }
-function diaHoje() { const hoje = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5); return ((hoje - 1) % 365) + 1; }
+function diaHoje() { const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-').map(Number); const hoje = Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - Date.UTC(p[0], 0, 0)) / 864e5); return ((hoje - 1) % 365) + 1; }
 function iniciarReflexoes() {
   if (gradeFeita || !LIVRO) return; gradeFeita = true;
   const dia = diaHoje();
@@ -141,30 +167,40 @@ $('#btn-assinar').onclick = async () => {
   if (r.url) location.href = r.url; else $('#msg-assinar').textContent = r.erro || 'Assinatura abrindo em breve.';
 };
 function comprar() {
+  [['.buy-v1', CFG.buy1], ['.buy-v2', CFG.buy2]].forEach(([sel, u]) => $$(sel).forEach(a => { if (u) { a.href = u; a.removeAttribute('aria-disabled'); } else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.textContent = 'Em breve'; } }));
   [['buy1', CFG.buy1], ['buy2', CFG.buy2]].forEach(([id, u]) => { const a = $('#' + id); if (u) a.href = u; else { a.removeAttribute('href'); a.textContent = 'Em breve'; a.style.opacity = .6; } });
 }
 
+function homeExtras() {
+  const be = $('#btn-entrar'); if (be) be.style.display = ME.logado ? 'none' : '';
+  try { const sp = JSON.parse(localStorage.getItem('senha_pos')); const bc = $('#btn-continuar'); if (sp && sp.p > 1 && bc && (ME.logado || sp.p <= CFG.amostra)) { bc.hidden = false; bc.onclick = () => { ir('ler'); setTimeout(() => montarLivro(sp.vol, sp.p), 60); }; } } catch (e) {}
+  const els = $$('.rv');
+  if (!('IntersectionObserver' in window)) return els.forEach(e => e.classList.add('vis'));
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('vis'); io.unobserve(x.target); } }), { threshold: .12 });
+  els.forEach(e => io.observe(e));
+}
 (async function init() {
   [CFG, LIVRO] = await Promise.all([api('/api/config'), fetch('livro.json').then(r => r.json())]);
   $$('.preco').forEach(e => e.textContent = CFG.preco);
   $('#irlivro').innerHTML = '<option>Ir para o livro…</option>' + LIVRO.books.map(b => `<option>${b.livro}</option>`).join('');
-  await carregarMe(); comprar(); try { const ch = cardDia(diaHoje(), true); ch.querySelector('img').src = `/thumbs/${pad(diaHoje())}.jpg`; $('#hoje-home').appendChild(ch); marcarBaixados(); } catch (e) {}
+  await carregarMe(); comprar(); homeExtras(); try { const ch = cardDia(diaHoje(), true); ch.querySelector('img').src = `/thumbs/${pad(diaHoje())}.jpg`; $('#hoje-home').appendChild(ch); marcarBaixados(); } catch (e) {}
   const p = new URLSearchParams(location.search), h = location.hash.replace('#', '');
   if (p.get('dia')) { ir('ler'); setTimeout(() => irParaDia(p.get('dia')), 400); }
   else if (['ler', 'reflexoes', 'assinar', 'comprar'].includes(h)) ir(h);
 })();
 
-// ---------- Música de fundo (bem baixa) ----------
+// ---------- Música de fundo (só toca com autorização do leitor; volume bem baixo) ----------
 (() => {
   const a = document.getElementById('bgm'), btn = document.getElementById('musica'); if (!a || !btn) return;
-  a.volume = 0.12; let quer = true;
-  try { if (localStorage.getItem('senha_musica') === 'off') quer = false; } catch (e) {}
-  const atualiza = () => { const lig = quer && !a.paused; btn.classList.toggle('off', !lig); btn.textContent = lig ? '♪ Música: ligada' : '♪ Música: desligada'; };
+  a.volume = 0.12; let quer = false;
+  try { quer = localStorage.getItem('senha_musica') === 'on'; } catch (e) {}
+  const atualiza = () => { const lig = !a.paused; btn.classList.toggle('off', !lig); btn.setAttribute('aria-pressed', lig ? 'true' : 'false'); btn.textContent = lig ? '♪ Música: ligada' : '♪ Música'; };
   const tocar = () => { a.play().then(atualiza).catch(atualiza); };
   btn.onclick = () => { if (!a.paused) { a.pause(); quer = false; } else { quer = true; tocar(); } try { localStorage.setItem('senha_musica', quer ? 'on' : 'off'); } catch (e) {} atualiza(); };
-  const primeiro = () => { document.removeEventListener('pointerdown', primeiro); document.removeEventListener('keydown', primeiro); if (quer && a.paused) tocar(); };
-  document.addEventListener('pointerdown', primeiro); document.addEventListener('keydown', primeiro);
-  if (quer) setTimeout(tocar, 6000); atualiza();
+  // quem já ligou a música antes (escolha explícita) a recebe de volta no primeiro toque na página
+  const primeiro = () => { document.removeEventListener('pointerdown', primeiro); if (quer && a.paused) tocar(); };
+  if (quer) document.addEventListener('pointerdown', primeiro);
+  a.addEventListener('pause', atualiza); a.addEventListener('play', atualiza); atualiza();
 })();
 
 // ---------- Tamanho da letra (zoom do livro) ----------

@@ -126,10 +126,41 @@ app.get('/d/:n', (req, res) => {
 <body><main><div class="k">A SENHA · Dia ${n} de 365 · ${esc(livro)}</div><h1>${esc(abertura)}</h1><p>${esc(trecho)}</p><p><strong>Leitura do dia:</strong> ${esc(refs)}</p>
 <a class="b" href="/?dia=${n}">Ler o livro grátis, virando as páginas</a><p>A SENHA é um devocional diário que percorre o Novo Testamento inteiro em 365 dias, de Mateus a Judas. Leia grátis em <a href="/">asenha.com</a> e baixe a reflexão do dia para postar nas redes.</p><nav>${nav}</nav></main></body></html>`);
 });
+
+// PAGINA DO AUTOR (SEO)
+app.get('/autor', (req, res) => {
+  const base = CFG.siteUrl || 'https://asenha.com';
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'ProfilePage', '@id': base + '/autor#pagina', url: base + '/autor', name: 'Alberto Silva, autor de A SENHA', inLanguage: 'pt-BR', mainEntity: { '@id': base + '/#autor' }, isPartOf: { '@id': base + '/#site' } },
+    { '@type': 'Person', '@id': base + '/#autor', name: 'Alberto Silva', alternateName: 'Alberto Junio da Silva', url: base + '/autor', jobTitle: 'Autor e idealizador de A SENHA', birthPlace: 'Poços de Caldas, MG, Brasil', description: 'Comunicador, radialista e escritor. Autor de A SENHA, jornada de leitura do Novo Testamento em 365 dias.', sameAs: ['https://www.youtube.com/@AlbertoSilvaBR', 'https://www.instagram.com/albertosilvabr/', 'https://x.com/albertosilva_BR', 'https://www.facebook.com/albertosilvaofc'] },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'A SENHA', item: base + '/' }, { '@type': 'ListItem', position: 2, name: 'O Autor', item: base + '/autor' }] }
+  ] };
+  const desc = 'Conheça Alberto Silva, comunicador, radialista e escritor de Poços de Caldas (MG), autor de A SENHA: uma jornada de leitura do Novo Testamento em 365 dias.';
+  res.set('Cache-Control', 'no-cache').type('html').send(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alberto Silva, autor de A SENHA | Biografia e propósito</title><meta name="description" content="${desc}"><link rel="canonical" href="${base}/autor">
+<meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="profile"><meta property="og:title" content="Alberto Silva, autor de A SENHA"><meta property="og:description" content="${desc}"><meta property="og:url" content="${base}/autor"><meta property="og:image" content="${base}/og.jpg"><meta property="og:locale" content="pt_BR"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital@1&family=Inter:wght@400;600;700&family=Lora:ital@0;1&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">${JSON.stringify(ld)}</script></head><body class="on-home">
+<header class="top rolou"><a class="brand" href="/"><img src="/favicon.png" alt="" width="38" height="38"><span>A SENHA</span></a><nav style="display:flex"><a class="nav-cta" style="text-decoration:none;display:inline-block" href="/#ler">Ler a Palavra</a></nav></header>
+<main style="padding-top:70px"><section class="hm-sec t-dark autor-sec"><div class="hm-in"><div class="autor-topo"><figure class="autor-foto" id="af"><img src="/img/asenha-alberto-silva.webp?v=12" width="520" height="650" alt="Alberto Silva, autor de A SENHA" onerror="this.parentNode.classList.add('sem-foto');this.remove()"><span class="autor-selo-fallback"></span></figure>
+<div class="autor-id"><p class="hm-kicker">O Autor</p><h1 style="font-family:Cinzel,serif;color:#EAD6AF;margin:0 0 4px">Alberto Silva</h1><p class="autor-cargo">Autor e idealizador de A SENHA</p>
+<p>Alberto Silva nasceu em Poços de Caldas, Minas Gerais. É comunicador, radialista e escritor, formado em Publicidade e Propaganda, com pós-graduação em Marketing Digital e Mídias Sociais.</p>
+<p>Passou por emissoras de rádio, trabalhou como redator e jornalista em um portal de notícias da web e, desde 2016, produz conteúdo no YouTube, onde fala todos os dias com milhares de pessoas.</p></div></div>
+<div class="carta" style="max-width:760px;margin:0 auto"><h2 style="font-family:Cinzel,serif;color:#EAD6AF">Por que ele escreveu A SENHA</h2>
+<p>A SENHA nasceu de uma experiência espiritual e de uma convicção de fé: quem começa a ler os ensinamentos de Jesus Cristo e permanece nessa leitura pode viver algo muito profundo em sua caminhada.</p>
+<p>O projeto propõe uma jornada de 365 dias pelo Novo Testamento, de Mateus a Judas, com uma leitura, uma reflexão e uma oração por dia, para ser repetida durante toda a vida. A leitura digital é gratuita.</p>
+<p>O propósito do autor não termina nesta terra: é conhecer Jesus através da Palavra e manter os olhos voltados para a eternidade.</p>
+<h2 style="font-family:Cinzel,serif;color:#EAD6AF">Livros</h2>
+<p><strong>A SENHA</strong>, Volume 1 (Mateus, Marcos, Lucas e João) e Volume 2 (Atos dos Apóstolos, as cartas e Judas). Também é autor de <em>Eu Vivo Disso</em>.</p>
+<h2 style="font-family:Cinzel,serif;color:#EAD6AF">Onde acompanhar</h2>
+<p><a class="link-autor" href="https://www.youtube.com/@AlbertoSilvaBR" rel="me noopener" target="_blank">YouTube</a> · <a class="link-autor" href="https://www.instagram.com/albertosilvabr/" rel="me noopener" target="_blank">Instagram</a> · <a class="link-autor" href="https://x.com/albertosilva_BR" rel="me noopener" target="_blank">X</a> · <a class="link-autor" href="https://www.facebook.com/albertosilvaofc" rel="me noopener" target="_blank">Facebook</a></p></div>
+<div class="hm-cta ler-cta"><a class="hm-btn ler" href="/#ler" style="text-decoration:none">Ler a Palavra</a></div>
+<p class="centro" style="margin-top:30px"><a class="link-autor" href="/">Voltar para A SENHA</a></p></div></section></main></body></html>`);
+});
 app.get('/robots.txt', (req, res) => res.type('text/plain').send(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin/\nDisallow: /pages/\n\nSitemap: ${(CFG.siteUrl || 'https://asenha.com')}/sitemap.xml\n`));
 app.get('/sitemap.xml', (req, res) => {
   const base = CFG.siteUrl || 'https://asenha.com', d = new Date().toISOString().slice(0, 10);
-  let x = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${base}/</loc><lastmod>${d}</lastmod><priority>1.0</priority></url>\n`;
+  let x = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${base}/</loc><lastmod>${d}</lastmod><priority>1.0</priority></url>\n<url><loc>${base}/autor</loc><lastmod>${d}</lastmod><priority>0.8</priority></url>\n`;
   for (let i = 1; i <= 365; i++) x += `<url><loc>${base}/d/${i}</loc><lastmod>${d}</lastmod><priority>0.6</priority></url>\n`;
   res.type('application/xml').send(x + '</urlset>');
 });

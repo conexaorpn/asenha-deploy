@@ -35,7 +35,8 @@ function ir(v) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 $$('[data-go]').forEach(b => b.onclick = () => ir(b.dataset.go));
-function topoScroll() { const t = $('.top'); if (t) t.classList.toggle('rolou', window.scrollY > 40 || !document.body.classList.contains('on-home')); }
+function topoScroll() {
+  const br = $('#barra-ler'); if (br) { const h = document.body.classList.contains('on-home') && window.scrollY > innerHeight * 0.8; br.classList.toggle('vis', h); document.body.classList.toggle('tem-barra', h); } const t = $('.top'); if (t) t.classList.toggle('rolou', window.scrollY > 40 || !document.body.classList.contains('on-home')); }
 window.addEventListener('scroll', topoScroll, { passive: true });
 function irSecao(id) {
   const rolar = () => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };
@@ -84,6 +85,7 @@ function montarLivro(v, paginaInicial) {
   pf.loadFromHTML(pages);
   const carregar = () => { const c = pf.getCurrentPageIndex(); for (let i = Math.max(0, c - 3); i < Math.min(total, c + 14); i++) { const im = pages[i].firstChild; if (!im.src && (ME.logado || i + 1 <= CFG.amostra)) im.src = `/pages/v${v}/${pad(i + 1, 4)}.webp` + ((i === 0 || COM_SELO[v].includes(i + 1)) ? '?r=9' : ''); } };
   pf.on('flip', e => {
+    somFolha();
     const p = e.data + 1, vis = pf.getOrientation() === 'landscape' && p > 1 ? p + 1 : p;
     if (!ME.logado && vis > CFG.amostra) { pf.turnToPage(Math.max(0, CFG.amostra - 2)); abrirModal(() => { pf.turnToPage(p - 1); }); return; }
     $('#pg').textContent = `Página ${p} de ${total}`; carregar(); guardar();
@@ -189,19 +191,35 @@ function homeExtras() {
   else if (['ler', 'reflexoes', 'assinar', 'comprar'].includes(h)) ir(h);
 })();
 
-// ---------- Música de fundo (só toca com autorização do leitor; volume bem baixo) ----------
+// ---------- Música de fundo (começa sozinha, bem baixinha; botão discreto para desligar) ----------
+let somOn = true;
 (() => {
   const a = document.getElementById('bgm'), btn = document.getElementById('musica'); if (!a || !btn) return;
-  a.volume = 0.12; let quer = false;
-  try { quer = localStorage.getItem('senha_musica') === 'on'; } catch (e) {}
-  const atualiza = () => { const lig = !a.paused; btn.classList.toggle('off', !lig); btn.setAttribute('aria-pressed', lig ? 'true' : 'false'); btn.textContent = lig ? '♪ Música: ligada' : '♪ Música'; };
-  const tocar = () => { a.play().then(atualiza).catch(atualiza); };
-  btn.onclick = () => { if (!a.paused) { a.pause(); quer = false; } else { quer = true; tocar(); } try { localStorage.setItem('senha_musica', quer ? 'on' : 'off'); } catch (e) {} atualiza(); };
-  // quem já ligou a música antes (escolha explícita) a recebe de volta no primeiro toque na página
-  const primeiro = () => { document.removeEventListener('pointerdown', primeiro); if (quer && a.paused) tocar(); };
-  if (quer) document.addEventListener('pointerdown', primeiro);
+  a.volume = 0.12; a.preload = 'auto';
+  let desligou = false; try { desligou = localStorage.getItem('senha_musica') === 'off'; } catch (e) {}
+  somOn = !desligou;
+  const atualiza = () => { const lig = !a.paused; btn.classList.toggle('off', !lig); btn.setAttribute('aria-pressed', lig ? 'true' : 'false'); const t = lig ? 'Desligar a música' : 'Ligar a música'; btn.title = t; btn.setAttribute('aria-label', t); };
+  const tocar = () => a.play().then(atualiza).catch(atualiza);
+  btn.onclick = () => { if (!a.paused) { a.pause(); desligou = true; } else { desligou = false; tocar(); } somOn = !desligou; try { localStorage.setItem('senha_musica', desligou ? 'off' : 'on'); } catch (e) {} atualiza(); };
+  const gesto = () => { if (!desligou && a.paused) tocar(); if (!a.paused) ['pointerdown', 'touchstart', 'keydown', 'click'].forEach(ev => document.removeEventListener(ev, gesto)); };
+  if (!desligou) { tocar(); ['pointerdown', 'touchstart', 'keydown', 'click'].forEach(ev => document.addEventListener(ev, gesto)); }
   a.addEventListener('pause', atualiza); a.addEventListener('play', atualiza); atualiza();
 })();
+
+// ---------- Som sutil de folha virando ----------
+let audioCtx = null;
+function somFolha() {
+  if (!somOn) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume();
+    const dur = 0.42, n = Math.floor(audioCtx.sampleRate * dur), buf = audioCtx.createBuffer(1, n, audioCtx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) { const t = i / n; d[i] = (Math.random() * 2 - 1) * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.6)), 2) * (0.6 + 0.4 * Math.random()); }
+    const src = audioCtx.createBufferSource(); src.buffer = buf;
+    const bp = audioCtx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.7; bp.frequency.setValueAtTime(1400, audioCtx.currentTime); bp.frequency.exponentialRampToValueAtTime(4200, audioCtx.currentTime + dur);
+    const g = audioCtx.createGain(); g.gain.value = 0.07;
+    src.connect(bp); bp.connect(g); g.connect(audioCtx.destination); src.start();
+  } catch (e) {}
+}
 
 // ---------- Tamanho da letra (zoom do livro) ----------
 function mudaZoom(d) {

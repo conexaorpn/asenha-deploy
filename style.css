@@ -333,3 +333,22 @@ body.on-home #musica{bottom:16px}
 .autor-h3{font-family:Cinzel,serif;font-size:clamp(20px,2.4vw,28px);color:var(--ouroc);line-height:1.35;margin:0 0 22px}
 @media(max-width:940px){.autor-topo{grid-template-columns:1fr;gap:26px}.autor-foto{max-width:280px;margin:0 auto}}
 .autor-in{margin:0 auto}.autor-in .hm-kicker,.autor-in .autor-h3{text-align:center}
+/* v14: música visível; hero mobile compacto */
+#musica,body.on-home #musica{width:40px!important;height:40px!important;opacity:.9!important;background:rgba(24,21,18,.8)!important;border:1.5px solid #EAD6AF!important;font-size:19px!important;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+#musica.off{opacity:.75!important}
+#musica.off::after{width:24px}
+@media(max-width:520px){
+  .hm-hero{min-height:0;height:100svh;max-height:760px}
+  .hero-in{padding-top:78px!important;padding-bottom:64px!important}
+  .hero-in .hm-kicker{display:none}
+  .h1-selo{font-size:38px}.h1-sub{font-size:10px;letter-spacing:.14em;margin-top:4px}
+  .hm-hero h1{margin-bottom:10px}
+  .hero-impacto{font-size:22px;margin-bottom:10px}
+  .versiculo{margin:10px 0}.versiculo p{font-size:18px}
+  .hero-txt p{font-size:15px;line-height:1.5;margin-bottom:8px}
+  .hero-txt p+p{display:none}
+  .hero-lema{display:none}
+  .hm-hero .hm-cta{margin:12px 0 6px;gap:10px}
+  .hm-hero .hm-btn{padding:13px 16px}
+  .hero-nota{font-size:12px}
+}

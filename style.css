@@ -352,3 +352,14 @@ body.on-home #musica{bottom:16px}
   .hm-hero .hm-btn{padding:13px 16px}
   .hero-nota{font-size:12px}
 }
+/* v15: hero mobile sem corte (Safari iOS) */
+@media(max-width:700px){
+  .hm-hero{height:auto!important;max-height:none!important;min-height:0!important;align-items:flex-start!important;display:block}
+  .hm-hero .hero-in{padding-top:96px!important;padding-bottom:70px!important}
+  .hero-impacto{font-family:'Cormorant Garamond',Georgia,serif!important;text-transform:none!important;font-size:26px!important;font-weight:600;line-height:1.2}
+  .hm-hero .hero-txt p+p,.hm-hero .hero-lema,.hm-hero .hm-kicker{display:none!important}
+  .h1-selo{font-size:40px!important;letter-spacing:.16em}
+  .h1-sub{font-size:10px!important;letter-spacing:.12em;line-height:1.5}
+  .hero-bg img{object-position:62% top}
+  .hero-luz{background:linear-gradient(0deg,rgba(24,21,18,.92),rgba(24,21,18,.55) 60%,rgba(24,21,18,.45))!important}
+}

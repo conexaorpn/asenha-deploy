@@ -5,7 +5,8 @@ const DATA = process.env.DATA_DIR || path.join(__dirname, 'data');
 fs.mkdirSync(DATA, { recursive: true });
 const db = new Database(path.join(DATA, 'asenha.db'));
 db.exec(`CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, token TEXT UNIQUE, nome TEXT, email TEXT UNIQUE, whatsapp TEXT, criado TEXT, assinante_ate TEXT);
-CREATE TABLE IF NOT EXISTS baixas(user_id INTEGER, dia INTEGER, ts TEXT, PRIMARY KEY(user_id, dia));`);
+CREATE TABLE IF NOT EXISTS baixas(user_id INTEGER, dia INTEGER, ts TEXT, PRIMARY KEY(user_id, dia));
+CREATE TABLE IF NOT EXISTS assin_email(email TEXT PRIMARY KEY, ate TEXT);`);
 const CFG = {
   gratis: 3,
   preco: '9,90',
@@ -17,7 +18,7 @@ const CFG = {
 const ADMIN_KEY = process.env.ADMIN_KEY || '', WEBHOOK_SECRET = process.env.WEBHOOK_SECRET || '';
 const app = express();
 app.set('trust proxy', 1);
-app.use(express.json({ limit: '1mb' })); app.use(cookieParser());
+app.use(express.json({ limit: '1mb', verify: (req, res, buf) => { req.raw = buf; } })); app.use(cookieParser());
 const q = {
   byToken: db.prepare('SELECT * FROM users WHERE token=?'), byEmail: db.prepare('SELECT * FROM users WHERE email=?'),
   ins: db.prepare('INSERT INTO users(token,nome,email,whatsapp,criado) VALUES(?,?,?,?,?)'),
@@ -48,7 +49,7 @@ app.post('/api/cadastro', (req, res) => {
   if (!req.body.aceite) return res.status(400).json({ erro: 'É preciso aceitar para continuar.' });
   let u = q.byEmail.get(email);
   if (u) q.upd.run(nome, whatsapp || u.whatsapp, u.id);
-  else { const token = crypto.randomBytes(24).toString('hex'); q.ins.run(token, nome, email, whatsapp, new Date().toISOString()); u = q.byEmail.get(email); }
+  else { const token = crypto.randomBytes(24).toString('hex'); q.ins.run(token, nome, email, whatsapp, new Date().toISOString()); const pend = db.prepare('SELECT ate FROM assin_email WHERE email=?').get(email); if (pend) q.assin.run(pend.ate, email); u = q.byEmail.get(email); }
   setCookie(res, u.token); res.json({ ok: true });
 });
 app.post('/api/sair', (req, res) => { res.clearCookie('sid'); res.json({ ok: true }); });
@@ -184,6 +185,46 @@ app.post('/api/assinar', (req, res) => {
   const u = auth(req); if (!u) return res.status(401).json({ erro: 'cadastro' });
   if (!CFG.subscribeUrl) return res.status(503).json({ erro: 'Assinatura abrindo em breve.' });
   const url = new URL(CFG.subscribeUrl); url.searchParams.set('email', u.email); res.json({ url: url.toString() });
+});
+
+// ===== Integração com o Clube Eu Vivo Disso (aviso para sistema externo, assinado com HMAC) =====
+const CLUBE_ARQ = path.join(process.env.DATA_DIR || path.join(__dirname, 'data'), 'clube.json');
+let CLUBE = {}; try { CLUBE = JSON.parse(fs.readFileSync(CLUBE_ARQ, 'utf8')); } catch (e) {}
+if (CLUBE.subscribeUrl) CFG.subscribeUrl = CLUBE.subscribeUrl;
+if (CLUBE.buyUrl1) CFG.buyUrl1 = CLUBE.buyUrl1; if (CLUBE.buyUrl2) CFG.buyUrl2 = CLUBE.buyUrl2;
+const CFG_TOKEN_HASH = '1c569e2951c5d4d08b9011ef4f1dbb6ae27891779208f912be6159a6698067de';   // só quem tem o token original consegue configurar (o token não está no código)
+const iguais = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
+app.post('/api/clube/configurar', (req, res) => {
+  const b = req.body || {};
+  if (!b.token || !iguais(crypto.createHash('sha256').update(String(b.token)).digest('hex'), CFG_TOKEN_HASH)) return res.sendStatus(403);
+  if (typeof b.segredo === 'string' && b.segredo.length >= 16) CLUBE.segredo = b.segredo;
+  for (const k of ['subscribeUrl', 'buyUrl1', 'buyUrl2']) if (typeof b[k] === 'string') CLUBE[k] = b[k].trim();
+  fs.mkdirSync(path.dirname(CLUBE_ARQ), { recursive: true }); fs.writeFileSync(CLUBE_ARQ, JSON.stringify(CLUBE), { mode: 0o600 });
+  CFG.subscribeUrl = CLUBE.subscribeUrl || CFG.subscribeUrl; CFG.buyUrl1 = CLUBE.buyUrl1 || CFG.buyUrl1; CFG.buyUrl2 = CLUBE.buyUrl2 || CFG.buyUrl2;
+  res.json({ ok: true, segredo: !!CLUBE.segredo, subscribeUrl: !!CFG.subscribeUrl });
+});
+function aplicaAssin(email, ate) {
+  db.prepare('INSERT INTO assin_email(email, ate) VALUES(?,?) ON CONFLICT(email) DO UPDATE SET ate=excluded.ate').run(email, ate);
+  q.assin.run(ate, email);
+}
+app.post('/api/webhook/clube', (req, res) => {
+  const segredo = CLUBE.segredo || process.env.CLUBE_SEGREDO || '';
+  const assinatura = String(req.get('X-Clube-Signature') || '');
+  if (!segredo || !req.raw) return res.sendStatus(403);
+  const esperado = 'sha256=' + crypto.createHmac('sha256', segredo).update(req.raw).digest('hex');
+  if (!iguais(assinatura, esperado)) return res.sendStatus(403);
+  const ev = req.body || {}, tipo = String(ev.event || '');
+  if (tipo === 'ping') return res.json({ ok: true, pong: true });
+  const email = String((ev.customer && ev.customer.email) || '').trim().toLowerCase();
+  if (!email) return res.json({ ok: true, ignorado: 'sem e-mail' });
+  if (tipo === 'subscription.paid') {
+    const fim = ev.subscription && ev.subscription.current_period_end ? new Date(ev.subscription.current_period_end) : null;
+    const base = fim && !isNaN(fim) && fim > new Date() ? fim : new Date(Date.now() + 31 * 864e5);
+    aplicaAssin(email, new Date(base.getTime() + 2 * 864e5).toISOString());   // 2 dias de folga sobre o fim do período pago
+  } else if (tipo === 'charge.refunded') {
+    aplicaAssin(email, new Date().toISOString());   // reembolso: o acesso de assinante acaba na hora
+  } // subscription.canceled: o acesso continua até o fim do período já pago (já gravado); subscription.past_due: sem ação
+  res.json({ ok: true });
 });
 // webhook do Pagar.me (v5): configure em Pagar.me > Webhooks com ?t=WEBHOOK_SECRET. Ajustar aos eventos reais do plano no teste.
 app.post('/api/webhook/pagarme', (req, res) => {

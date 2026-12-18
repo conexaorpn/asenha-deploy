@@ -139,13 +139,24 @@ function cardDia(d, grande) {
   };
   return c;
 }
+// artes antigas (JPG) no servidor: aplica o rodapé novo com o selo antes de entregar o PNG
+const PATCH = { feed: [326, 1095], story: [326, 1545] };
+function carregaImg(src) { return new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; }); }
+async function comSelo(blob, f) {
+  const u = URL.createObjectURL(blob), base = await carregaImg(u), pt = await carregaImg(`/img/patch-${f}.webp`);
+  const c = document.createElement('canvas'); c.width = base.naturalWidth; c.height = base.naturalHeight;
+  const g = c.getContext('2d'); g.drawImage(base, 0, 0); g.drawImage(pt, PATCH[f][0], PATCH[f][1]); URL.revokeObjectURL(u);
+  return await new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(), 'image/png'));
+}
 async function baixar(d, f) {
   if (!ME.logado) return abrirModal(() => baixar(d, f));
   const r = await fetch(`/api/baixar/${d}/${f}`);
   if (r.status === 402) { toast('Seus 3 downloads grátis acabaram. Assine para baixar todas.'); return ir('assinar'); }
   if (r.status === 429) { const j = await r.json().catch(() => ({})); return toast(j.erro === 'periodo' ? 'Você atingiu o limite de reflexões novas desta assinatura. Ele renova com o próximo mês.' : 'Limite de hoje atingido: você pode baixar até 3 reflexões novas por dia. Volte amanhã!'); }
   if (!r.ok) return toast('Não foi possível baixar agora.');
-  const blob = await r.blob(), a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `A-SENHA-dia-${d}-${f}.png`; document.body.appendChild(a); a.click(); a.remove();
+  let blob = await r.blob();
+  if (r.headers.get('X-Arte-Antiga')) { try { blob = await comSelo(blob, f); } catch (e) {} }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `A-SENHA-dia-${d}-${f}.png`; document.body.appendChild(a); a.click(); a.remove();
   await carregarMe(); toast(ME.assinante ? `Download feito! Restam ${ME.cota ? ME.cota.hoje : 0} novas hoje.` : `Download feito! Restam ${ME.restantes} grátis.`);
 }
 function diaHoje() { const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-').map(Number); const hoje = Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - Date.UTC(p[0], 0, 0)) / 864e5); return ((hoje - 1) % 365) + 1; }
